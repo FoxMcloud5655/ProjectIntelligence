@@ -12,7 +12,7 @@ import com.brandon3055.projectintelligence.client.gui.PIConfig;
 import com.brandon3055.projectintelligence.client.gui.PIGuiContainer;
 import com.brandon3055.projectintelligence.client.gui.PIPartRenderer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.text.TextFormatting;
 
@@ -109,7 +109,7 @@ public class GuiPartMenu extends GuiElement<GuiPartMenu> {
             addChild(minimizeButton);
         }
 
-        GuiButton editorButton = new GuiButton(TextFormatting.UNDERLINE + ""+ TextFormatting.RED + I18n.get("pi.config.open_editor")).setSize(100, 14);
+        GuiButton editorButton = new GuiButton(ChatFormatting.UNDERLINE + ""+ ChatFormatting.RED + I18n.get("pi.config.open_editor")).setSize(100, 14);
         editorButton.addAndFireReloadCallback(guiButton -> guiButton.setPos(xPos() + (xSize() / 2) - 50, yPos() + (ySize() / 2) - 7));
         editorButton.setFillColour(0);
         editorButton.setBorderColours(0xFF707070, 0xFFA0A0A0);
@@ -123,7 +123,7 @@ public class GuiPartMenu extends GuiElement<GuiPartMenu> {
     @Override
     public void reloadElement() {
         super.reloadElement();
-        title.setLabelText(I18n.get("pi.gui.project_intelligence.title") + (PIConfig.editMode() ? TextFormatting.RED + " (Edit Mode)" : ""));
+        title.setLabelText(I18n.get("pi.gui.project_intelligence.title") + (PIConfig.editMode() ? ChatFormatting.RED + " (Edit Mode)" : ""));
     }
 
     private void setGuiSize(boolean maximize) {

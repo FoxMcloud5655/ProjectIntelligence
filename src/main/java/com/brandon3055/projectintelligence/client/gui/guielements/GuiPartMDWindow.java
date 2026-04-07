@@ -363,12 +363,12 @@ public class GuiPartMDWindow extends GuiElement<GuiPartMDWindow> {
 
                 if (page != null) {
                     if (page instanceof ModStructurePage) {
-                        list.add(TextFormatting.BLUE + page.getModName());
+                        list.add(ChatFormatting.BLUE + page.getModName());
                     }
                     else {
-                        list.add(TextFormatting.BLUE + page.getModName() + ": " + TextFormatting.GOLD + name);
+                        list.add(ChatFormatting.BLUE + page.getModName() + ": " + ChatFormatting.GOLD + name);
                     }
-                    list.add(TextFormatting.GRAY + page.getPageURI());
+                    list.add(ChatFormatting.GRAY + page.getPageURI());
 
                     drawHoveringText(list, mouseX, mouseY, fontRenderer, screenWidth, screenHeight);
                 }

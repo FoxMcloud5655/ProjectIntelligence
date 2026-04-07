@@ -1,10 +1,11 @@
 package com.brandon3055.projectintelligence.registry;
 
-import com.brandon3055.projectintelligence.api.IGuiDocHandler;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
+import java.awt.Rectangle;
 
-import java.awt.*;
+import com.brandon3055.projectintelligence.api.IGuiDocHandler;
+
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 
 /**
  * Created by brandon3055 on 7/26/2018.

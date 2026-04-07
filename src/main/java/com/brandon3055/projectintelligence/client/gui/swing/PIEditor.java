@@ -2065,7 +2065,7 @@ public class PIEditor extends javax.swing.JFrame {
         JMenu formatMenu = new JMenu("Apply Format");
         menuItems.add(formatMenu);
 
-        for (TextFormatting format : TextFormatting.values()) {
+        for (TextFormatting format : ChatFormatting.values()) {
             item = new JMenuItem(format.getName());
             item.addActionListener(e -> insertFormat(format));
             item.setFont(item.getFont().deriveFont(4));

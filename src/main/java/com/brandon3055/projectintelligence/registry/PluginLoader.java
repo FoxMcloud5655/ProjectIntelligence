@@ -1,16 +1,17 @@
 package com.brandon3055.projectintelligence.registry;
 
-import com.brandon3055.projectintelligence.api.IModPlugin;
-import com.brandon3055.projectintelligence.api.ModPlugin;
-import com.brandon3055.projectintelligence.utils.LogHelper;
-import org.objectweb.asm.Type;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.forgespi.language.ModFileScanData;
-
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+
+import org.objectweb.asm.Type;
+
+import com.brandon3055.projectintelligence.api.IModPlugin;
+import com.brandon3055.projectintelligence.api.ModPlugin;
+import com.brandon3055.projectintelligence.utils.LogHelper;
+
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.forgespi.language.ModFileScanData;
 
 /**
  * Created by brandon3055 on 22/09/18.
@@ -38,8 +39,8 @@ public class PluginLoader {
         for (ModFileScanData scanData : ModList.get().getAllScanData()) {
             Iterable<ModFileScanData.AnnotationData> annotations = scanData.getAnnotations();
             for (ModFileScanData.AnnotationData data : annotations) {
-                if (Objects.equals(data.getAnnotationType(), type)) {
-                    String memberName = data.getMemberName();
+                if (Objects.equals(data.annotationType(), type)) {
+                    String memberName = data.memberName();
                     annotatedClassNames.add(memberName);
                 }
             }

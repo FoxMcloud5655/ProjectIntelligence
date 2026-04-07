@@ -1,18 +1,23 @@
 package com.brandon3055.projectintelligence.registry;
 
-import codechicken.lib.math.MathHelper;
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
+
 import com.brandon3055.brandonscore.utils.DataUtils;
 import com.brandon3055.projectintelligence.api.IGuiDocHandler;
 import com.brandon3055.projectintelligence.api.IGuiDocRegistry;
 import com.brandon3055.projectintelligence.api.IPageSupplier;
 import com.brandon3055.projectintelligence.utils.LogHelper;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 
-import java.awt.*;
-import java.util.List;
-import java.util.*;
-import java.util.function.Supplier;
+import codechicken.lib.math.MathHelper;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 
 /**
  * Created by brandon3055 on 7/26/2018.

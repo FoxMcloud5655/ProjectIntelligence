@@ -1,16 +1,15 @@
 package com.brandon3055.projectintelligence.client.gui;
 
+import java.util.function.Supplier;
+
 import com.brandon3055.brandonscore.client.ResourceHelperBC;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
 import com.brandon3055.projectintelligence.client.PITextures;
 import com.brandon3055.projectintelligence.client.StyleHandler.PropertyGroup;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BufferBuilder;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import com.mojang.blaze3d.vertex.BufferBuilder;
 
-import java.util.function.Supplier;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import net.minecraft.client.Minecraft;
 
 /**
  * Created by brandon3055 on 23/08/18.

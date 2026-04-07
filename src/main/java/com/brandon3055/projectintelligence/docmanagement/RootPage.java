@@ -1,18 +1,19 @@
 package com.brandon3055.projectintelligence.docmanagement;
 
-import com.brandon3055.projectintelligence.client.gui.PIConfig;
-import com.google.common.collect.Lists;
-import com.google.gson.JsonObject;
-import net.minecraft.client.resources.I18n;
+import static com.brandon3055.projectintelligence.docmanagement.PIUpdateManager.UpdateStage.INACTIVE;
 
 import java.io.File;
 import java.util.LinkedList;
 
-import static com.brandon3055.projectintelligence.docmanagement.PIUpdateManager.UpdateStage.INACTIVE;
+import com.brandon3055.projectintelligence.client.gui.PIConfig;
+import com.google.common.collect.Lists;
+import com.google.gson.JsonObject;
+
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 11/08/2017.
- * This is the root page for a mod. This page is serialized to jason and saved to the mods structure.json file
+ * This is the root page for a mod. This page is serialized to JSON and saved to the mods structure.json file
  */
 public class RootPage extends DocumentationPage {
 

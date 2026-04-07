@@ -1,8 +1,8 @@
 package com.brandon3055.projectintelligence.api;
 
-import net.minecraft.client.gui.screen.Screen;
-
 import java.util.Collection;
+
+import net.minecraft.client.gui.screens.Screen;
 
 /**
  * Created by brandon3055 on 24/08/18.

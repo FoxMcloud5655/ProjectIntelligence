@@ -1,12 +1,12 @@
 package com.brandon3055.projectintelligence.utils;
 
-import codechicken.lib.reflect.ObfMapping;
-import com.brandon3055.brandonscore.BrandonsCore;
-import com.brandon3055.brandonscore.utils.MathUtils;
-import com.brandon3055.projectintelligence.ProjectIntelligence;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+
+import com.brandon3055.brandonscore.BrandonsCore;
+import com.brandon3055.brandonscore.utils.MathUtils;
+import com.brandon3055.projectintelligence.ProjectIntelligence;
 
 
 /**

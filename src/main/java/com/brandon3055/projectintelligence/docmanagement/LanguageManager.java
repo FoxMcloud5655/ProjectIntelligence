@@ -1,5 +1,23 @@
 package com.brandon3055.projectintelligence.docmanagement;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+
+import javax.annotation.Nullable;
+
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
 import com.brandon3055.projectintelligence.client.gui.PIConfig;
 import com.brandon3055.projectintelligence.utils.LogHelper;
@@ -9,12 +27,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonWriter;
-import net.minecraft.client.Minecraft;
 
-import javax.annotation.Nullable;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.util.*;
+import net.minecraft.client.Minecraft;
 
 /**
  * Created by brandon3055 on 11/10/2017.
@@ -30,10 +44,10 @@ public class LanguageManager {
 
     static {
         List<String> langs = new LinkedList<>();
-        net.minecraft.client.resources.LanguageManager langManager = Minecraft.getInstance().getLanguageManager();
-        langManager.getLanguages().forEach(language -> {
-            langs.add(language.getCode());
-            LANG_NAME_MAP.put(language.getCode(), language.toString());
+        net.minecraft.client.resources.language.LanguageManager langManager = Minecraft.getInstance().getLanguageManager();
+        langManager.getLanguages().forEach((code, language) -> {
+            langs.add(code);
+            LANG_NAME_MAP.put(code, language.toString());
         });
         Collections.sort(langs);
         ALL_LANGUAGES = new LinkedHashSet<>(langs);
@@ -398,8 +412,8 @@ public class LanguageManager {
      * @return the current minecraft language.
      */
     private static String mcLanguage() {
-        net.minecraft.client.resources.LanguageManager langManager = Minecraft.getInstance().getLanguageManager();
-        return langManager.getSelected().getCode();
+        net.minecraft.client.resources.language.LanguageManager langManager = Minecraft.getInstance().getLanguageManager();
+        return langManager.getSelected();
     }
 
     //endregion

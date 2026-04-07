@@ -54,7 +54,7 @@ public class GuiStyleEditor extends GuiPopUpDialogBase<GuiStyleEditor> {
 
         //Background / Heading/ Close button
         addChild(new StyledGuiRect("user_dialogs").setPosAndSize(this));
-        addChild(new GuiLabel(TextFormatting.UNDERLINE + I18n.get("pi.style.edit_style_properties.txt"))//
+        addChild(new GuiLabel(ChatFormatting.UNDERLINE + I18n.get("pi.style.edit_style_properties.txt"))//
                 .setPos(this).setSize(xSize(), 10).translate(4, 3).setHoverableTextCol(hovering -> StyleHandler.getColour("user_dialogs." + TEXT_COLOUR.getName()).rgb())//
                 .setShadow(false).setAlignment(GuiAlign.CENTER));
 
@@ -265,10 +265,10 @@ public class GuiStyleEditor extends GuiPopUpDialogBase<GuiStyleEditor> {
 
             if (property.isColour()) {
                 tt.add(I18n.get("pi.style.set_colour.txt"));
-                tt.add(TextFormatting.DARK_GRAY + I18n.get("pi.style.right_click_options.txt"));
+                tt.add(ChatFormatting.DARK_GRAY + I18n.get("pi.style.right_click_options.txt"));
             } else if (property.isInteger()) {
                 tt.add(I18n.get("pi.style.set_value.txt"));
-                tt.add(TextFormatting.DARK_GRAY + I18n.get("pi.style.right_click_options.txt"));
+                tt.add(ChatFormatting.DARK_GRAY + I18n.get("pi.style.right_click_options.txt"));
             } else if (property.isBoolean()) { tt.add(I18n.get("pi.style.set_boolean.txt")); } else if (hasSubs) tt.add(I18n.get("pi.style.set_edit_sub_values.txt"));
 
             if (property.tip != null) {
@@ -456,9 +456,9 @@ public class GuiStyleEditor extends GuiPopUpDialogBase<GuiStyleEditor> {
             if (property.isColour() && GuiHelper.isInRect(maxXPos() - 22, yPos() + 1, 10, 10, mouseX, mouseY)) {
                 Colour colour = ((ColourProperty) property).getColour();
                 tt.add(I18n.get("pi.style.colour_value.txt"));
-                tt.add(TextFormatting.RED + "R: " + (colour.r & 0xFF));
-                tt.add(TextFormatting.GREEN + "G: " + (colour.g & 0xFF));
-                tt.add(TextFormatting.BLUE + "B: " + (colour.b & 0xFF));
+                tt.add(ChatFormatting.RED + "R: " + (colour.r & 0xFF));
+                tt.add(ChatFormatting.GREEN + "G: " + (colour.g & 0xFF));
+                tt.add(ChatFormatting.BLUE + "B: " + (colour.b & 0xFF));
                 tt.add(I18n.get("pi.style." + (((colour.a & 0xFF) < 255) ? ((colour.a & 0xFF) == 0) ? "transparent" : "semi_transparent" : "opaque") + ".txt"));
             } else if ((property.isInteger() && !property.isColour()) && GuiHelper.isInRect(maxXPos() - 45, yPos() + 1, 33, 10, mouseX, mouseY)) {
                 tt.add(I18n.get("pi.style.integer_value.txt"));

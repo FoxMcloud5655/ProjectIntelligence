@@ -1,5 +1,10 @@
 package com.brandon3055.projectintelligence.client;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
 import com.brandon3055.brandonscore.integration.ModHelperBC;
 import com.brandon3055.projectintelligence.CommonProxy;
 import com.brandon3055.projectintelligence.api.PiAPI;
@@ -11,18 +16,15 @@ import com.brandon3055.projectintelligence.docmanagement.DocumentationManager;
 import com.brandon3055.projectintelligence.docmanagement.DocumentationPage;
 import com.brandon3055.projectintelligence.internal.PiAPIImpl;
 import com.brandon3055.projectintelligence.registry.PluginLoader;
+
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 public class ClientProxy extends CommonProxy {
 

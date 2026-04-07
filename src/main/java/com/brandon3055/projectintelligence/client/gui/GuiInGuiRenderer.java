@@ -1,17 +1,18 @@
 package com.brandon3055.projectintelligence.client.gui;
 
+import java.awt.Rectangle;
+import java.util.Collections;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
 import com.brandon3055.projectintelligence.registry.GuiDocRegistry;
 import com.brandon3055.projectintelligence.registry.GuiDocRegistry.GuiDocHelper;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.renderer.Rectangle2d;
-import net.minecraftforge.client.event.GuiScreenEvent;
 
-import javax.annotation.Nullable;
-import java.awt.*;
-import java.util.Collections;
-import java.util.List;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.Rect2i;
 
 /**
  * Created by brandon3055 on 7/26/2018.
@@ -138,11 +139,11 @@ public class GuiInGuiRenderer {
         return isActiveScreen(currentScreen) && overlay != null && overlay.isMouseOver(getMouseX(currentScreen), getMouseY(currentScreen));
     }
 
-    public List<Rectangle2d> getJeiExclusionAreas() {
+    public List<Rect2i> getJeiExclusionAreas() {
         Screen screen = Minecraft.getInstance().screen;
         if (isActiveScreen(screen) && overlay != null && overlay.getDocBounds() != null) {
             Rectangle rect = overlay.getDocBounds();
-            return Collections.singletonList(new Rectangle2d(rect.x, rect.y, rect.width, rect.height)); //TODO remove redundant copy once JEI's fix is live.
+            return Collections.singletonList(new Rect2i(rect.x, rect.y, rect.width, rect.height)); //TODO remove redundant copy once JEI's fix is live.
         }
 
         return Collections.emptyList();

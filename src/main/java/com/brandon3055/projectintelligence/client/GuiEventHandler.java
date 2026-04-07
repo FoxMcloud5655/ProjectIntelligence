@@ -6,7 +6,7 @@ import com.brandon3055.projectintelligence.client.gui.GuiInGuiRenderer;
 import com.brandon3055.projectintelligence.client.keybinding.KeyInputHandler;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 import net.minecraft.client.util.InputMappings;
 import net.minecraft.inventory.container.Slot;

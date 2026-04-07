@@ -25,7 +25,7 @@ import com.google.gson.JsonObject;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
@@ -34,7 +34,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.inventory.EquipmentSlotType;
 
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.JSONUtils;
+import net.minecraft.util.JsonUtils;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -121,16 +121,16 @@ public class PageButton extends GuiButton {
             langButton = new GuiButton().setSize(12, 12).setXPosMod((guiButton, integer) -> label.maxXPos() - 14).setYPos(showVerified ? maxYPos() - 14 : yPos() + 1);
             langButton.setBorderColours(0, 0xFF004080).setFillColour(0);
             langButton.zOffset += 10;
-            String[] error = {I18n.get("pi.error.page_not_localized.info"), I18n.get("pi.error.page_not_localized_click_here.info"), TextFormatting.GRAY + I18n.get("pi.error.page_not_localized_alt_version.info")};
+            String[] error = {I18n.get("pi.error.page_not_localized.info"), I18n.get("pi.error.page_not_localized_click_here.info"), ChatFormatting.GRAY + I18n.get("pi.error.page_not_localized_alt_version.info")};
             langButton.setHoverText(e -> {
                 boolean pageLangOverriden = LanguageManager.isPageLangOverridden(page.getPageURI());
                 boolean modLangOverriden = LanguageManager.isModLangOverridden(page.getModid());
                 if (pageLangOverriden) {
                     String lang = LanguageManager.getPageLanguage(page.getPageURI());
-                    return new String[]{I18n.get("pi.button.language_override_page.info"), TextFormatting.GOLD + LanguageManager.LANG_NAME_MAP.get(lang) + " [" + lang + "]"};
+                    return new String[]{I18n.get("pi.button.language_override_page.info"), ChatFormatting.GOLD + LanguageManager.LANG_NAME_MAP.get(lang) + " [" + lang + "]"};
                 } else if (modLangOverriden) {
                     String lang = LanguageManager.getModLanguage(page.getModid());
-                    return new String[]{I18n.get("pi.button.language_override_mod.info"), TextFormatting.GOLD + LanguageManager.LANG_NAME_MAP.get(lang) + " [" + lang + "]"};
+                    return new String[]{I18n.get("pi.button.language_override_mod.info"), ChatFormatting.GOLD + LanguageManager.LANG_NAME_MAP.get(lang) + " [" + lang + "]"};
                 } else {
                     return error;
                 }
@@ -153,7 +153,7 @@ public class PageButton extends GuiButton {
                 GuiTexture verified = new GuiTexture(72, 16, 5, 5, PITextures.PI_PARTS);
                 verified.setYPos(yPos() + 2);
                 verified.setXPosMod(() -> maxXPos() - 8);
-                verified.setHoverText(TextFormatting.GREEN + I18n.get("pi.pagebtn.verified"), TextFormatting.BLUE + I18n.get("pi.pagebtn.verified.info"));
+                verified.setHoverText(ChatFormatting.GREEN + I18n.get("pi.pagebtn.verified"), ChatFormatting.BLUE + I18n.get("pi.pagebtn.verified.info"));
                 addChild(verified);
             }
 
@@ -173,7 +173,7 @@ public class PageButton extends GuiButton {
                 versOverLabel.setYPos(yPos() + 1);
                 versOverLabel.setXPosMod(() -> label.xPos() + 1);
                 versOverLabel.setSize((int) (fontRenderer.getSplitter().stringWidth(text) / 2), 4);
-                versOverLabel.setHoverText(TextFormatting.RED + I18n.get("pi.pagebtn.version_override"), TextFormatting.BLUE + I18n.get("pi.pagebtn.version_override.info"));
+                versOverLabel.setHoverText(ChatFormatting.RED + I18n.get("pi.pagebtn.version_override"), ChatFormatting.BLUE + I18n.get("pi.pagebtn.version_override.info"));
                 versOverLabel.onPressed(() -> openVersionSelector());
                 addChild(versOverLabel);
             }
@@ -189,13 +189,13 @@ public class PageButton extends GuiButton {
 
         //Load Icons
         for (JsonObject iconObj : page.getIcons()) {
-            if (!JSONUtils.isStringValue(iconObj, "type") || !JSONUtils.isStringValue(iconObj, "icon_string")) {
+            if (!JsonUtils.isStringValue(iconObj, "type") || !JsonUtils.isStringValue(iconObj, "icon_string")) {
                 invalidIcons = true;
                 continue;
             }
 
             ContentInfo ci = ContentInfo.fromIconObj(iconObj);
-            String type = JSONUtils.getAsString(iconObj, "type");
+            String type = JsonUtils.getString(iconObj, "type");
 
             final GuiElement icon;
 

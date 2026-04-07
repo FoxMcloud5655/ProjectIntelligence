@@ -7,7 +7,7 @@ import com.brandon3055.projectintelligence.docmanagement.ContentRelation;
 import com.brandon3055.projectintelligence.utils.LogHelper;
 import com.google.gson.JsonObject;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.JSONUtils;
+import net.minecraft.util.JsonUtils;
 
 
 import java.util.function.Supplier;
@@ -112,44 +112,44 @@ public class ContentInfo {
     }
 
     public static ContentInfo fromIconObj(JsonObject iconObj) {
-        ContentInfo ci = new ContentInfo(ContentType.getByName(JSONUtils.getAsString(iconObj, "type", "stack")));
+        ContentInfo ci = new ContentInfo(ContentType.getByName(JsonUtils.getString(iconObj, "type", "stack")));
 
-        ci.drawSlot = JSONUtils.getAsBoolean(iconObj, "draw_slot", ci.drawSlot);
-        ci.drawHover = JSONUtils.getAsBoolean(iconObj, "draw_hover", ci.drawHover);
-        ci.hover_text = JSONUtils.getAsString(iconObj, "hover_text", "");
+        ci.drawSlot = JsonUtils.getBoolean(iconObj, "draw_slot", ci.drawSlot);
+        ci.drawHover = JsonUtils.getBoolean(iconObj, "draw_hover", ci.drawHover);
+        ci.hover_text = JsonUtils.getString(iconObj, "hover_text", "");
 
         switch (ci.type) {
             case ITEM_STACK:
-                if (JSONUtils.isValidNode(iconObj, "icon_string")) {
-                    ci.stack = StringyStacks.fromString(JSONUtils.getAsString(iconObj, "icon_string", ""));
+                if (JsonUtils.isValidNode(iconObj, "icon_string")) {
+                    ci.stack = StringyStacks.fromString(JsonUtils.getString(iconObj, "icon_string", ""));
                 }
                 break;
             case ENTITY:
-                ci.trackMouse = JSONUtils.getAsBoolean(iconObj, "track_mouse", ci.trackMouse);
-                if (JSONUtils.isValidNode(iconObj, "equipment") && iconObj.get("equipment").isJsonObject()) {
+                ci.trackMouse = JsonUtils.getBoolean(iconObj, "track_mouse", ci.trackMouse);
+                if (JsonUtils.isValidNode(iconObj, "equipment") && iconObj.get("equipment").isJsonObject()) {
                     JsonObject equip = iconObj.get("equipment").getAsJsonObject();
 
-                    if (JSONUtils.isValidNode(equip, "main_hand"))
-                        ci.entityInventory[0] = getStack(JSONUtils.getAsString(equip, "main_hand", ""));
-                    if (JSONUtils.isValidNode(equip, "off_hand"))
-                        ci.entityInventory[1] = getStack(JSONUtils.getAsString(equip, "off_hand", ""));
-                    if (JSONUtils.isValidNode(equip, "head"))
-                        ci.entityInventory[2] = getStack(JSONUtils.getAsString(equip, "head", ""));
-                    if (JSONUtils.isValidNode(equip, "chest"))
-                        ci.entityInventory[3] = getStack(JSONUtils.getAsString(equip, "chest", ""));
-                    if (JSONUtils.isValidNode(equip, "legs"))
-                        ci.entityInventory[4] = getStack(JSONUtils.getAsString(equip, "legs", ""));
-                    if (JSONUtils.isValidNode(equip, "feet"))
-                        ci.entityInventory[5] = getStack(JSONUtils.getAsString(equip, "feet", ""));
+                    if (JsonUtils.isValidNode(equip, "main_hand"))
+                        ci.entityInventory[0] = getStack(JsonUtils.getString(equip, "main_hand", ""));
+                    if (JsonUtils.isValidNode(equip, "off_hand"))
+                        ci.entityInventory[1] = getStack(JsonUtils.getString(equip, "off_hand", ""));
+                    if (JsonUtils.isValidNode(equip, "head"))
+                        ci.entityInventory[2] = getStack(JsonUtils.getString(equip, "head", ""));
+                    if (JsonUtils.isValidNode(equip, "chest"))
+                        ci.entityInventory[3] = getStack(JsonUtils.getString(equip, "chest", ""));
+                    if (JsonUtils.isValidNode(equip, "legs"))
+                        ci.entityInventory[4] = getStack(JsonUtils.getString(equip, "legs", ""));
+                    if (JsonUtils.isValidNode(equip, "feet"))
+                        ci.entityInventory[5] = getStack(JsonUtils.getString(equip, "feet", ""));
                 }
 
-                if (JSONUtils.isValidNode(iconObj, "icon_string")) {
-                    ci.entity = JSONUtils.getAsString(iconObj, "icon_string", "");
+                if (JsonUtils.isValidNode(iconObj, "icon_string")) {
+                    ci.entity = JsonUtils.getString(iconObj, "icon_string", "");
                 }
                 break;
             case IMAGE:
-                if (JSONUtils.isValidNode(iconObj, "icon_string")) {
-                    ci.imageURL = JSONUtils.getAsString(iconObj, "icon_string", "");
+                if (JsonUtils.isValidNode(iconObj, "icon_string")) {
+                    ci.imageURL = JsonUtils.getString(iconObj, "icon_string", "");
                 }
                 break;
         }

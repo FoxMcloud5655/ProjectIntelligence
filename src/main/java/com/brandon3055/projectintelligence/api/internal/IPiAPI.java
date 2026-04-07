@@ -1,12 +1,13 @@
 package com.brandon3055.projectintelligence.api.internal;
 
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.settings.KeyBinding;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.item.ItemStack;
+import java.util.List;
 
 import javax.annotation.Nullable;
-import java.util.List;
+import javax.swing.text.JTextComponent.KeyBinding;
+
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 
 /**
  * Created by brandon3055 on 7/24/2018.

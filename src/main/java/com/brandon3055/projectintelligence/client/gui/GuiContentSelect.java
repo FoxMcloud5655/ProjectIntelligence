@@ -19,7 +19,7 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.entity.Entity;
 
 import net.minecraft.entity.EntityType;
@@ -156,7 +156,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
             container.addChild(newTextField("Override Vanilla Tool Tip", change, 0.75, 0).setText(contentInfo.hover_text)).setEnabled(!selectMode.isBasic()).setHoverText("Allows you to specify a custom tool tip for the item. Accepts \\n for new lines and the select character \\\u00a7 for formatting");
             container.addChild(newButton("Draw Slot", guiButton -> contentInfo.drawSlot = !contentInfo.drawSlot, () -> contentInfo.drawSlot, 2.75).setEnabled(!selectMode.isBasic()));
             change = textField -> itemStackSelected(StringyStacks.fromString(textField.getText()), false);
-            container.addChild(stackString = newTextField("Stack String", change, 4, 0).setText(StringyStacks.toStringNoCaps(contentInfo.stack))).setHoverText("Format is: " + TextFormatting.GOLD + "registry:name{nbt},stackSize");
+            container.addChild(stackString = newTextField("Stack String", change, 4, 0).setText(StringyStacks.toStringNoCaps(contentInfo.stack))).setHoverText("Format is: " + ChatFormatting.GOLD + "registry:name{nbt},stackSize");
             container.addChild(itemSizeField = newSizeField("Size:", guiTextField -> {}, 6, 0).setLinkedValue(() -> "" + contentInfo.size, s -> contentInfo.size = Math.max(4, Utils.parseInt(s))).setEnabled(selectMode.hasSizePos()));//TODO Test
             addInventorySelection(container, guiLeft() + ((xSize() - 206) / 2), guiTop() + ySize() - 82);
             container.addChild(new GuiLabel("Select item from your inventory" + (JeiHelper.jeiAvailable() ? " or JEI" : "")).setTextColour(0).setShadow(false).setAlignment(GuiAlign.LEFT).setWrap(true).setPos(guiLeft() + 105, guiTop() + 93).setSize(xSize() - 110, 14));
@@ -212,7 +212,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
                 container.addChild(newIntField("Rotation:", rotateChanged, 6, 2).setText("" + contentInfo.rotation).setHoverText("Sets the fixed rotation of the entity if rotate speed is set to 0 (Not compatible with track mouse mode)"));
                 container.addChild(newDoubleField("Speed:", speedChanged, 6, 112).setText("" + contentInfo.rotationSpeed).setHoverText("Sets the rotation speed of the entity (Not compatible with track mouse mode)\nThis is a multiplier for the default speed of 20 degrees per second."));
             }
-            container.addChild(entityString = newTextField("Entity String", guiTextField -> updateEntity(), 7, 0).setText(contentInfo.entity)).setHoverText("Format is: " + TextFormatting.GOLD + "modid:entity_name or player:username\n" + TextFormatting.GRAY + "The entity name must be the entities registry name.");
+            container.addChild(entityString = newTextField("Entity String", guiTextField -> updateEntity(), 7, 0).setText(contentInfo.entity)).setHoverText("Format is: " + ChatFormatting.GOLD + "modid:entity_name or player:username\n" + ChatFormatting.GRAY + "The entity name must be the entities registry name.");
             if (selectMode != SelectMode.RELATION) {
                 container.addChild(new GuiLabel("Entity Inventory (right click to clear slot)").setTextColour(0).setShadow(false).setSize(200, 12).setTrim(false).setPos(guiLeft() + 5, guiTop() + 174).setAlignment(GuiAlign.LEFT));
                 addEntityInventory(container);
@@ -233,7 +233,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
             entityRenderer.silentErrors = true;
             entityRenderer.setLockedRotation((float) contentInfo.rotation).rotationLocked(contentInfo.rotationSpeed == 0);
             entityRenderer.setRotationSpeedMultiplier((float) contentInfo.rotationSpeed);
-            container.addChild(new GuiLabel(TextFormatting.RED + "Invalid Entity String").setEnabledCallback(() -> entityInvalid).setSize(50, 12).setWrap(true).setPos(guiLeft() - 55, guiTop() + 20).setAlignment(GuiAlign.RIGHT));
+            container.addChild(new GuiLabel(ChatFormatting.RED + "Invalid Entity String").setEnabledCallback(() -> entityInvalid).setSize(50, 12).setWrap(true).setPos(guiLeft() - 55, guiTop() + 20).setAlignment(GuiAlign.RIGHT));
             container.addChild(entityRenderer);
         }
         { //Image

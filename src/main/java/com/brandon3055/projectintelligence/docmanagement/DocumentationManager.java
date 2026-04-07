@@ -1,9 +1,47 @@
 package com.brandon3055.projectintelligence.docmanagement;
 
+import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.ENTITY;
+import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.FLUID;
+import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.STACK;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.FileSystem;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiFunction;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+
+import javax.annotation.Nullable;
+
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
+import org.apache.commons.io.output.FileWriterWithEncoding;
+
 import com.brandon3055.brandonscore.BrandonsCore;
 import com.brandon3055.brandonscore.handlers.FileHandler;
 import com.brandon3055.brandonscore.integration.ModHelperBC;
 import com.brandon3055.brandonscore.utils.DataUtils;
+import com.brandon3055.brandonscore.utils.LogHelperBC;
 import com.brandon3055.projectintelligence.ProjectIntelligence;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
 import com.brandon3055.projectintelligence.client.gui.GuiProjectIntelligence;
@@ -16,24 +54,10 @@ import com.google.gson.JsonParser;
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.item.ItemStack;
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.IOUtils;
-import org.apache.commons.io.output.FileWriterWithEncoding;
 
-import javax.annotation.Nullable;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
-import java.util.*;
-import java.util.function.Consumer;
-import java.util.function.Predicate;
-
-import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.fml.ModList;
 
 /**
  * Created by brandon3055 on 4/08/2017.
@@ -99,7 +123,7 @@ public class DocumentationManager {
         }
 
 //        ModContainer piContainer = ModList.get().getModContainerById(ProjectIntelligence.MODID).orElseThrow(NullPointerException::new);
-        FileHandler.findFiles(ProjectIntelligence.MODID, "assets/" +ProjectIntelligence.MODID + "/default_styles", path -> true, (path2, filePath) -> {
+        findFiles(ProjectIntelligence.MODID, "assets/" + ProjectIntelligence.MODID + "/default_styles", path -> true, (path2, filePath) -> {
             if (filePath.toString().endsWith(".json")) {
                 try {
                     Path styleFolder = Paths.get(piConfigDirectory.getAbsolutePath(), "GuiStyle/DefaultPresets");
@@ -120,6 +144,67 @@ public class DocumentationManager {
     }
 
     //endregion
+    
+    // Pulled from commented out code in Brandon's Core.
+    public static boolean findFiles(String modid, String base, Function<Path, Boolean> preprocessor, BiFunction<Path, Path, Boolean> processor, boolean defaultUnfoundRoot, boolean visitAllFiles) {
+        Path source = ModList.get().getModFileById(modid).getFile().getFilePath();
+
+        FileSystem fs = null;
+        boolean success = true;
+
+        try {
+            Path root = null;
+
+            if (source.toFile().isFile()) {
+                try {
+                    fs = FileSystems.newFileSystem(source);
+                    root = fs.getPath("/" + base);
+                }
+                catch (IOException e) {
+                    LogHelperBC.error("Error loading FileSystem from jar: ", e);
+                    return false;
+                }
+            } else if (source.toFile().isDirectory()) {
+                root = source.resolve(base);
+            }
+
+            if (root == null || !Files.exists(root))
+                return defaultUnfoundRoot;
+
+            if (preprocessor != null) {
+                Boolean cont = preprocessor.apply(root);
+                if (cont == null || !cont.booleanValue())
+                    return false;
+            }
+
+            if (processor != null) {
+                Iterator<Path> itr = null;
+                try {
+                    itr = Files.walk(root).iterator();
+                }
+                catch (IOException e) {
+                    LogHelperBC.error("Error iterating filesystem for: {}", modid, e);
+                    return false;
+                }
+
+                while (itr != null && itr.hasNext()) {
+                    Boolean cont = processor.apply(root, itr.next());
+
+                    if (visitAllFiles) {
+                        success &= cont != null && cont;
+                    } else if (cont == null || !cont) {
+                        return false;
+                    }
+                }
+            }
+        }
+        finally {
+            IOUtils.closeQuietly(fs);
+        }
+
+        return success;
+    }
+
 
     //# Documentation File Loading
     //region //############################################################################

@@ -9,7 +9,7 @@ import com.brandon3055.projectintelligence.client.keybinding.KeyInputHandler;
 import com.brandon3055.projectintelligence.docmanagement.PIUpdateManager;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.InputMappings;
 import net.minecraft.util.text.TranslationTextComponent;

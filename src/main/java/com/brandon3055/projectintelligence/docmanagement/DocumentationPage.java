@@ -1,5 +1,17 @@
 package com.brandon3055.projectintelligence.docmanagement;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.LinkedList;
+import java.util.Map;
+import java.util.Random;
+
 import com.brandon3055.brandonscore.integration.ModHelperBC;
 import com.brandon3055.projectintelligence.client.DisplayController;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
@@ -9,13 +21,8 @@ import com.google.common.base.Objects;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.minecraft.util.JSONUtils;
 
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.util.LinkedList;
-import java.util.Map;
-import java.util.Random;
+import net.covers1624.quack.gson.JsonUtils;
 
 /**
  * Created by brandon3055 on 11/08/2017.
@@ -284,15 +291,15 @@ public class DocumentationPage {
     //region //############################################################################
 
     public void loadFromJson(JsonObject jObj) {
-        pageId = JSONUtils.getAsString(jObj, "id", "<invalid-id>");
-        markdownFile = JSONUtils.getAsString(jObj, "file", "");
-        sortingWeight = JSONUtils.getAsInt(jObj, "sorting_weight", 0);
-        cycle_icons = JSONUtils.getAsBoolean(jObj, "cycle_icons", false);
-        hidden = JSONUtils.getAsBoolean(jObj, "hidden", false);
+        pageId = JsonUtils.getString(jObj, "id", "<invalid-id>");
+        markdownFile = JsonUtils.getString(jObj, "file", "");
+        sortingWeight = JsonUtils.getInt(jObj, "sorting_weight", 0);
+        cycle_icons = JsonUtils.getAsPrimitive(jObj, "cycle_icons").getAsBoolean();
+        hidden = JsonUtils.getAsPrimitive(jObj, "hidden").getAsBoolean();
 
-        if (JSONUtils.isArrayNode(jObj, "relations")) {
+        if (JsonUtils.getAsPrimitive(jObj, "relations").isJsonArray()) {
             relations.clear();
-            for (JsonElement element : JSONUtils.getAsJsonArray(jObj, "relations")) {
+            for (JsonElement element : JsonUtils.getAsPrimitive(jObj, "relations").getAsJsonArray()) {
                 if (element.isJsonObject()) {
                     ContentRelation relation = ContentRelation.fromJson(element.getAsJsonObject());
                     if (relation != null) {
@@ -302,17 +309,17 @@ public class DocumentationPage {
             }
         }
 
-        if (JSONUtils.isArrayNode(jObj, "icons")) {
+        if (JsonUtils.getAsPrimitive(jObj, "icons").isJsonArray()) {
             icons.clear();
-            for (JsonElement element : JSONUtils.getAsJsonArray(jObj, "icons")) {
+            for (JsonElement element : JsonUtils.getAsPrimitive(jObj, "icons").getAsJsonArray()) {
                 if (element.isJsonObject()) {
                     icons.add(element.getAsJsonObject());
                 }
             }
         }
 
-        if (JSONUtils.isArrayNode(jObj, "pages")) {
-            loadSubPages(JSONUtils.getAsJsonArray(jObj, "pages"));
+        if (JsonUtils.getAsPrimitive(jObj, "pages").isJsonArray()) {
+            loadSubPages(JsonUtils.getAsPrimitive(jObj, "pages").getAsJsonArray());
         }
     }
 

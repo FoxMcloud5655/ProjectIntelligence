@@ -1,5 +1,15 @@
 package com.brandon3055.projectintelligence.docmanagement;
 
+import static com.brandon3055.projectintelligence.docmanagement.PIUpdateManager.UpdateStage.*;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.Map;
+
+import org.apache.commons.io.FileUtils;
+
 import com.brandon3055.brandonscore.BrandonsCore;
 import com.brandon3055.brandonscore.handlers.FileHandler;
 import com.brandon3055.brandonscore.integration.ModHelperBC;
@@ -13,15 +23,6 @@ import com.google.common.hash.Hashing;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import org.apache.commons.io.FileUtils;
-
-import java.io.File;
-import java.io.IOException;
-import java.util.LinkedHashMap;
-import java.util.Locale;
-import java.util.Map;
-
-import static com.brandon3055.projectintelligence.docmanagement.PIUpdateManager.UpdateStage.*;
 
 /**
  * Created by brandon3055 on 5/27/2018.

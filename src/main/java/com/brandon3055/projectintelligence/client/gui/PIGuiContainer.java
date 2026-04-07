@@ -10,7 +10,7 @@ import com.brandon3055.projectintelligence.client.gui.guielements.GuiPartMDWindo
 import com.brandon3055.projectintelligence.client.gui.guielements.GuiPartMenu;
 import com.brandon3055.projectintelligence.client.gui.guielements.GuiPartPageList;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.util.InputMappings;
 
 import java.io.IOException;

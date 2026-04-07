@@ -1,9 +1,9 @@
 package com.brandon3055.projectintelligence.api;
 
-import net.minecraft.client.gui.screen.Screen;
-
-import java.awt.*;
+import java.awt.Rectangle;
 import java.util.function.Supplier;
+
+import net.minecraft.client.gui.screens.Screen;
 
 /**
  * Created by brandon3055 on 7/26/2018.

@@ -14,7 +14,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonWriter;
-import net.minecraft.util.JSONUtils;
+import net.minecraft.util.JsonUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 
@@ -154,27 +154,27 @@ public class PIConfig {
         }
         //endregion
 
-        downloadsAllowed = JSONUtils.getAsBoolean(jObj, "downloadsAllowed", false);
-        tutorialDisplayed = JSONUtils.getAsBoolean(jObj, "tutorialDisplayed", false);
-        editMode = JSONUtils.getAsBoolean(jObj, "editMode", false);
-        etCheckFluid = JSONUtils.getAsBoolean(jObj, "etCheckFluid", true);
-        editingRepoLoc = JSONUtils.getAsString(jObj, "editingRepoLoc", "");
-        editorAlwaysOnTop = JSONUtils.getAsBoolean(jObj, "editorAlwaysOnTop", false);
-        editorLineWrap = JSONUtils.getAsBoolean(jObj, "editorLineWrap", true);
-        maxTabs = JSONUtils.getAsInt(jObj, "maxTabs", 16);
-        editorLAF = JSONUtils.getAsString(jObj, "editorLAF", "");
+        downloadsAllowed = JsonUtils.getAsPrimitive(jObj, "downloadsAllowed").getAsBoolean();
+        tutorialDisplayed = JsonUtils.getAsPrimitive(jObj, "tutorialDisplayed").getAsBoolean();
+        editMode = JsonUtils.getAsPrimitive(jObj, "editMode").getAsBoolean();
+        etCheckFluid = JsonUtils.getBoolean(jObj, "etCheckFluid", true);
+        editingRepoLoc = JsonUtils.getString(jObj, "editingRepoLoc", "");
+        editorAlwaysOnTop = JsonUtils.getAsPrimitive(jObj, "editorAlwaysOnTop").getAsBoolean();
+        editorLineWrap = JsonUtils.getBoolean(jObj, "editorLineWrap", true);
+        maxTabs = JsonUtils.getInt(jObj, "maxTabs", 16);
+        editorLAF = JsonUtils.getString(jObj, "editorLAF", "");
 
-        screenMode = JSONUtils.getAsInt(jObj, "screenMode", screenMode);
-        screenPosOverride = JSONUtils.getAsBoolean(jObj, "screenPosOverride", false);
-        screenPosX = JSONUtils.getAsInt(jObj, "screenPosX", 0);
-        screenPosY = JSONUtils.getAsInt(jObj, "screenPosY", 0);
+        screenMode = JsonUtils.getInt(jObj, "screenMode", screenMode);
+        screenPosOverride = JsonUtils.getAsPrimitive(jObj, "screenPosOverride").getAsBoolean();
+        screenPosX = JsonUtils.getInt(jObj, "screenPosX", 0);
+        screenPosY = JsonUtils.getInt(jObj, "screenPosY", 0);
 
-        userLanguage = JSONUtils.getAsString(jObj, "userLanguage", "[MINECRAFT-LANG]");
+        userLanguage = JsonUtils.getString(jObj, "userLanguage", "[MINECRAFT-LANG]");
 
-        homePage = JSONUtils.getAsString(jObj, "homePage", "projectintelligence:");
+        homePage = JsonUtils.getString(jObj, "homePage", "projectintelligence:");
 
         try {
-            searchMode = SearchMode.valueOf(JSONUtils.getAsString(jObj, "searchMode", SearchMode.EVERYWHERE.name()));
+            searchMode = SearchMode.valueOf(JsonUtils.getString(jObj, "searchMode", SearchMode.EVERYWHERE.name()));
         }
         catch (Exception e) {
             LogHelper.error("Detected invalid search mode in PI Config! Default mode will be used.");
@@ -183,19 +183,19 @@ public class PIConfig {
 
         pageLangOverrides.clear();
         if (jObj.has("pageLangOverrides") && jObj.get("pageLangOverrides").isJsonObject()) {
-            JsonObject langOverrides = JSONUtils.getAsJsonObject(jObj, "pageLangOverrides");
+            JsonObject langOverrides = JsonUtils.getAsJsonObject(jObj, "pageLangOverrides");
             langOverrides.entrySet().forEach(entry -> pageLangOverrides.put(entry.getKey(), entry.getValue().getAsJsonPrimitive().getAsString()));
         }
 
         modLangOverrides.clear();
         if (jObj.has("modLangOverrides") && jObj.get("modLangOverrides").isJsonObject()) {
-            JsonObject langOverrides = JSONUtils.getAsJsonObject(jObj, "modLangOverrides");
+            JsonObject langOverrides = JsonUtils.getAsJsonObject(jObj, "modLangOverrides");
             langOverrides.entrySet().forEach(entry -> modLangOverrides.put(entry.getKey(), entry.getValue().getAsJsonPrimitive().getAsString()));
         }
 
         modVersionOverrides.clear();
         if (jObj.has("modVersionOverrides") && jObj.get("modVersionOverrides").isJsonObject()) {
-            JsonObject versionOverrides = JSONUtils.getAsJsonObject(jObj, "modVersionOverrides");
+            JsonObject versionOverrides = JsonUtils.getAsJsonObject(jObj, "modVersionOverrides");
             versionOverrides.entrySet().forEach(entry -> modVersionOverrides.put(entry.getKey(), entry.getValue().getAsJsonPrimitive().getAsString()));
         }
     }

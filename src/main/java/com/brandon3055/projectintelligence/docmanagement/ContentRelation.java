@@ -1,23 +1,27 @@
 package com.brandon3055.projectintelligence.docmanagement;
 
+import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.ENTITY;
+import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.FLUID;
+import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.STACK;
+
+import java.util.Locale;
+
+import javax.annotation.Nullable;
+
 import com.brandon3055.brandonscore.lib.StringyStacks;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
 import com.google.gson.JsonObject;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.EntityType;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.JSONUtils;
-import net.minecraft.util.ResourceLocation;
+
+import net.covers1624.quack.gson.JsonUtils;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import javax.annotation.Nullable;
-import java.util.Locale;
-
-import static com.brandon3055.projectintelligence.docmanagement.ContentRelation.Type.*;
 
 /**
  * Created by brandon3055 on 7/24/2018.
@@ -39,7 +43,7 @@ public class ContentRelation {
     ContentRelation(JsonObject object) {
         type = Type.valueOf(object.get("type").getAsString());
         contentString = object.get("content").getAsString();
-        includeNBT = JSONUtils.getAsBoolean(object, "include_nbt", false);
+        includeNBT = JsonUtils.getAsPrimitive(object, "include_nbt").getAsBoolean();
     }
 
     @Nullable
@@ -72,7 +76,7 @@ public class ContentRelation {
         if (unavalible || type != ENTITY) return null;
 
         if (content == null) {
-            content = ForgeRegistries.ENTITIES.getValue(new ResourceLocation(contentString));
+            content = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(contentString)); //TODO: Unsure if this is correct.
             if (content == null) {
                 unavalible = true;
             }
@@ -111,7 +115,7 @@ public class ContentRelation {
         if (type == FLUID && !unavalible) {
             Fluid fluid = getFluid();
             if (fluid != null) {
-                return fluid.getRegistryName().equals(test.getRegistryName());
+                return fluid.isSame(test); //TODO: Should be functionally identical, but check anyways.
             }
         }
         return false;

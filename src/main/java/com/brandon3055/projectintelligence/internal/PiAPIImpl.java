@@ -1,5 +1,12 @@
 package com.brandon3055.projectintelligence.internal;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import javax.annotation.Nullable;
+import javax.swing.text.JTextComponent.KeyBinding;
+
 import com.brandon3055.projectintelligence.ProjectIntelligence;
 import com.brandon3055.projectintelligence.api.internal.IPiAPI;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
@@ -7,15 +14,10 @@ import com.brandon3055.projectintelligence.client.keybinding.KeyInputHandler;
 import com.brandon3055.projectintelligence.docmanagement.DocumentationManager;
 import com.brandon3055.projectintelligence.docmanagement.DocumentationPage;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.settings.KeyBinding;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.item.ItemStack;
 
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 
 /**
  * Created by brandon3055 on 7/24/2018.

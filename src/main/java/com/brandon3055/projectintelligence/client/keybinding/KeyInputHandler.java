@@ -1,53 +1,35 @@
 package com.brandon3055.projectintelligence.client.keybinding;
 
-import codechicken.lib.fluid.FluidUtils;
-import codechicken.lib.raytracer.RayTracer;
+import static net.minecraftforge.client.settings.KeyConflictContext.GUI;
+import static net.minecraftforge.client.settings.KeyConflictContext.IN_GAME;
+
+import java.util.List;
+import java.util.function.Supplier;
+
+import javax.swing.text.JTextComponent.KeyBinding;
+
+import org.lwjgl.glfw.GLFW;
+
 import com.brandon3055.brandonscore.lib.ChatHelper;
 import com.brandon3055.brandonscore.utils.Utils;
 import com.brandon3055.projectintelligence.ProjectIntelligence;
 import com.brandon3055.projectintelligence.api.PiAPI;
 import com.brandon3055.projectintelligence.client.gui.PIConfig;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
+
+import codechicken.lib.raytracer.RayTracer;
 import net.minecraft.client.Minecraft;
-
-import net.minecraft.client.entity.player.ClientPlayerEntity;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.client.settings.KeyBinding;
-
-import net.minecraft.client.util.InputMappings;
-import net.minecraft.entity.player.ServerPlayerEntity;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.BlockRayTraceResult;
-import net.minecraft.util.math.EntityRayTraceResult;
-import net.minecraft.util.math.RayTraceContext;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.util.text.StringTextComponent;
-import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.client.settings.IKeyConflictContext;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.client.settings.KeyModifier;
-
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fluids.FluidUtil;
-import net.minecraftforge.fml.client.registry.ClientRegistry;
-import net.minecraftforge.registries.ForgeRegistries;
-import org.lwjgl.glfw.GLFW;
-
-
-import java.util.List;
-import java.util.function.Supplier;
-
-
-import static net.minecraft.util.math.RayTraceResult.Type.ENTITY;
-import static net.minecraft.util.math.RayTraceResult.Type.MISS;
-import static net.minecraftforge.client.settings.KeyConflictContext.GUI;
-import static net.minecraftforge.client.settings.KeyConflictContext.IN_GAME;
 
 /**
  * Created by Brandon on 14/08/2014.

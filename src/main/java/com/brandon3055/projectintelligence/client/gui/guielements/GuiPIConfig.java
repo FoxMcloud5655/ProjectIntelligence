@@ -17,7 +17,7 @@ import com.brandon3055.projectintelligence.docmanagement.DocumentationManager;
 import com.brandon3055.projectintelligence.docmanagement.LanguageManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.SimpleSound;
-import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.text.TextFormatting;
@@ -49,11 +49,11 @@ public class GuiPIConfig extends GuiPopUpDialogBase<GuiPIConfig> {
     public void reloadConfigProperties() {
         configList.clearElements();
         //Basic Settings
-        configList.addElement(new GuiLabel(TextFormatting.UNDERLINE + I18n.get("pi.config.basic_config")).setYSize(12).setShadow(false).setHoverableTextCol(hovering -> StyleHandler.getInt("user_dialogs." + TEXT_COLOUR.getName())));
+        configList.addElement(new GuiLabel(ChatFormatting.UNDERLINE + I18n.get("pi.config.basic_config")).setYSize(12).setShadow(false).setHoverableTextCol(hovering -> StyleHandler.getInt("user_dialogs." + TEXT_COLOUR.getName())));
 
         addConfig(new ConfigProperty(this, "pi.config.open_style_settings").setAction(() -> styleEditor.toggleShown(true, 550)).setCloseOnClick(true));
 
-        addConfig(new ConfigProperty(this, () -> "pi.config.set_pi_language", () -> (LanguageManager.isCustomUserLanguageSet() ? "" : I18n.get("pi.lang.mc_default") + " ") + LanguageManager.LANG_NAME_MAP.get(LanguageManager.getUserLanguage())).setHoverText(I18n.get("pi.config.set_pi_language.info"), TextFormatting.GRAY + I18n.get("pi.config.set_pi_language_note.info")).setAction(this::openLanguageSelector));
+        addConfig(new ConfigProperty(this, () -> "pi.config.set_pi_language", () -> (LanguageManager.isCustomUserLanguageSet() ? "" : I18n.get("pi.lang.mc_default") + " ") + LanguageManager.LANG_NAME_MAP.get(LanguageManager.getUserLanguage())).setHoverText(I18n.get("pi.config.set_pi_language.info"), ChatFormatting.GRAY + I18n.get("pi.config.set_pi_language_note.info")).setAction(this::openLanguageSelector));
 
         addConfig(new ConfigProperty(this, () -> "pi.config.max_tabs", () -> String.valueOf(PIConfig.maxTabs)).setHoverText(I18n.get("pi.config.max_tabs.info")).setAction(() -> {
             GuiTextFieldDialog dialog = new GuiTextFieldDialog(this, I18n.get("pi.config.max_tabs.title"));
@@ -73,7 +73,7 @@ public class GuiPIConfig extends GuiPopUpDialogBase<GuiPIConfig> {
 
 
         //Advanced Settings
-        configList.addElement(new GuiLabel(TextFormatting.UNDERLINE + I18n.get("pi.config.advanced_config")).setYSize(12).setShadow(false).setHoverableTextCol(hovering -> StyleHandler.getInt("user_dialogs." + TEXT_COLOUR.getName())));
+        configList.addElement(new GuiLabel(ChatFormatting.UNDERLINE + I18n.get("pi.config.advanced_config")).setYSize(12).setShadow(false).setHoverableTextCol(hovering -> StyleHandler.getInt("user_dialogs." + TEXT_COLOUR.getName())));
 
 
         //region Edit Mode Settings
@@ -143,7 +143,7 @@ public class GuiPIConfig extends GuiPopUpDialogBase<GuiPIConfig> {
         addChild(new StyledGuiRect("user_dialogs").setPosAndSize(this));
 
         // Window Title
-        addChild(new GuiLabel(TextFormatting.UNDERLINE + I18n.get("pi.config.pi_configuration.title"))//
+        addChild(new GuiLabel(ChatFormatting.UNDERLINE + I18n.get("pi.config.pi_configuration.title"))//
                 .setPos(this).setSize(xSize(), 10).translate(4, 3).setHoverableTextCol(hovering -> StyleHandler.getInt("user_dialogs." + TEXT_COLOUR.getName())).setShadow(false).setAlignment(GuiAlign.CENTER));
 
         //Close Button
@@ -274,7 +274,7 @@ public class GuiPIConfig extends GuiPopUpDialogBase<GuiPIConfig> {
             buttonRenderer.render(this, mouseOver);
 
             if (unlocalizedNameSupplier != null) {
-                drawString(fontRenderer, TextFormatting.UNDERLINE + I18n.get(unlocalizedNameSupplier.get()), xPos() + 4, yPos() + 3, buttonProps.textColour());
+                drawString(fontRenderer, ChatFormatting.UNDERLINE + I18n.get(unlocalizedNameSupplier.get()), xPos() + 4, yPos() + 3, buttonProps.textColour());
             }
             if (valueSupplier != null) {
                 drawString(fontRenderer, valueSupplier.get(), xPos() + 4, yPos() + 15, buttonProps.textColourHover());
