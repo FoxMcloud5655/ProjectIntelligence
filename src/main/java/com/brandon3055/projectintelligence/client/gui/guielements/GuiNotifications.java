@@ -1,22 +1,19 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import codechicken.lib.math.MathHelper;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.IModularGui;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiLabel;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiTexture;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
+import java.util.LinkedList;
+import java.util.Queue;
+
 import com.brandon3055.brandonscore.utils.DataUtils;
 import com.brandon3055.projectintelligence.client.PITextures;
 import com.brandon3055.projectintelligence.client.StyleHandler.PropertyGroup;
 import com.brandon3055.projectintelligence.client.gui.PIPartRenderer;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.I18n;
 
-import java.util.LinkedList;
-import java.util.Queue;
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import codechicken.lib.math.MathHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 7/21/2018.
@@ -59,7 +56,7 @@ public class GuiNotifications extends GuiElement<GuiNotifications> {
         }
 
         if (downloadsUI.isEnabled()) {
-            int offset = screenHeight - downloadsUI.yPos();
+            int offset = screenHeight - downloadsUI.yMin();
             if (offset != yOffset) {
                 notifications.forEach(notification -> notification.shiftUp(offset - yOffset));
                 yOffset = offset;

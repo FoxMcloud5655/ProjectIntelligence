@@ -1,5 +1,16 @@
 package com.brandon3055.projectintelligence.client.gui;
 
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
+
 import com.brandon3055.brandonscore.handlers.FileHandler;
 import com.brandon3055.brandonscore.lib.DLRSCache;
 import com.brandon3055.projectintelligence.api.PiAPI;
@@ -14,17 +25,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonWriter;
-import net.minecraft.util.JsonUtils;
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.IOUtils;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import net.covers1624.quack.gson.JsonUtils;
 
 /**
  * Created by brandon3055 on 3/09/2016.
@@ -157,10 +159,10 @@ public class PIConfig {
         downloadsAllowed = JsonUtils.getAsPrimitive(jObj, "downloadsAllowed").getAsBoolean();
         tutorialDisplayed = JsonUtils.getAsPrimitive(jObj, "tutorialDisplayed").getAsBoolean();
         editMode = JsonUtils.getAsPrimitive(jObj, "editMode").getAsBoolean();
-        etCheckFluid = JsonUtils.getBoolean(jObj, "etCheckFluid", true);
+        etCheckFluid = JsonUtils.getAsPrimitive(jObj, "etCheckFluid").getAsBoolean();
         editingRepoLoc = JsonUtils.getString(jObj, "editingRepoLoc", "");
         editorAlwaysOnTop = JsonUtils.getAsPrimitive(jObj, "editorAlwaysOnTop").getAsBoolean();
-        editorLineWrap = JsonUtils.getBoolean(jObj, "editorLineWrap", true);
+        editorLineWrap = JsonUtils.getAsPrimitive(jObj, "editorLineWrap").getAsBoolean();
         maxTabs = JsonUtils.getInt(jObj, "maxTabs", 16);
         editorLAF = JsonUtils.getString(jObj, "editorLAF", "");
 
@@ -183,19 +185,19 @@ public class PIConfig {
 
         pageLangOverrides.clear();
         if (jObj.has("pageLangOverrides") && jObj.get("pageLangOverrides").isJsonObject()) {
-            JsonObject langOverrides = JsonUtils.getAsJsonObject(jObj, "pageLangOverrides");
+            JsonObject langOverrides = JsonUtils.getAsPrimitive(jObj, "pageLangOverrides").getAsJsonObject();
             langOverrides.entrySet().forEach(entry -> pageLangOverrides.put(entry.getKey(), entry.getValue().getAsJsonPrimitive().getAsString()));
         }
 
         modLangOverrides.clear();
         if (jObj.has("modLangOverrides") && jObj.get("modLangOverrides").isJsonObject()) {
-            JsonObject langOverrides = JsonUtils.getAsJsonObject(jObj, "modLangOverrides");
+            JsonObject langOverrides = JsonUtils.getAsPrimitive(jObj, "modLangOverrides").getAsJsonObject();
             langOverrides.entrySet().forEach(entry -> modLangOverrides.put(entry.getKey(), entry.getValue().getAsJsonPrimitive().getAsString()));
         }
 
         modVersionOverrides.clear();
         if (jObj.has("modVersionOverrides") && jObj.get("modVersionOverrides").isJsonObject()) {
-            JsonObject versionOverrides = JsonUtils.getAsJsonObject(jObj, "modVersionOverrides");
+            JsonObject versionOverrides = JsonUtils.getAsPrimitive(jObj, "modVersionOverrides").getAsJsonObject();
             versionOverrides.entrySet().forEach(entry -> modVersionOverrides.put(entry.getKey(), entry.getValue().getAsJsonPrimitive().getAsString()));
         }
     }

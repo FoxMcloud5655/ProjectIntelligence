@@ -1,13 +1,9 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import codechicken.lib.colour.Colour;
-import com.brandon3055.brandonscore.api.render.GuiHelper;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiPopUpDialogBase;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.*;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
+
 import com.brandon3055.brandonscore.handlers.FileHandler;
 import com.brandon3055.brandonscore.utils.Utils;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
@@ -17,18 +13,19 @@ import com.brandon3055.projectintelligence.client.StyleHandler.BooleanProperty;
 import com.brandon3055.projectintelligence.client.StyleHandler.ColourProperty;
 import com.brandon3055.projectintelligence.client.StyleHandler.IntegerProperty;
 import com.brandon3055.projectintelligence.client.StyleHandler.StyleProperty;
+import com.brandon3055.projectintelligence.client.gui.guielements.GuiStyleEditor.StyleSetting;
 import com.mojang.blaze3d.systems.RenderSystem;
+
+import codechicken.lib.colour.Colour;
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiTextField;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import mezz.jei.library.gui.GuiHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.SimpleSound;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.util.SoundEvents;
-import net.minecraft.util.text.TextFormatting;
-
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-
-import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.*;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.sounds.SoundEvents;
 
 /**
  * Created by brandon3055 on 12/08/2017.
@@ -83,7 +80,7 @@ public class GuiStyleEditor extends GuiPopUpDialogBase<GuiStyleEditor> {
         GuiTextField saveName = new GuiTextField().setPos(xPos() + 4, presetBackground.maxYPos() + 13).setSize(xSize() - 50, 14).addToGroup("PRESETS");
         saveName.setValidator(FileHandler.FILE_NAME_VALIDATOR.or(s -> s == null || s.isEmpty()));
 
-        GuiButton savePreset = new StyledGuiButton("user_dialogs.button_style").setText(I18n.get("pi.button.save")).setPos(saveName.maxXPos() + 1, saveName.yPos()).setSize(41, 14).addToGroup("PRESETS");
+        GuiButton savePreset = new StyledGuiButton("user_dialogs.button_style").setText(I18n.get("pi.button.save")).setPos(saveName.maxXPos() + 1, saveName.yMin()).setSize(41, 14).addToGroup("PRESETS");
         savePreset.setHoverText(I18n.get("pi.style.save_preset.info"));
         savePreset.onPressed(() -> {
             if (saveName.getText().isEmpty()) {
@@ -172,7 +169,7 @@ public class GuiStyleEditor extends GuiPopUpDialogBase<GuiStyleEditor> {
             button.addChild(delete);
 
             presetList.addElement(button);
-            delete.setPos(button.maxXPos() - 11, button.yPos() + 1);
+            delete.setPos(button.maxXPos() - 11, button.yMin() + 1);
         }
 
         for (String preset : StyleHandler.getDefaultPresets()) {
@@ -257,7 +254,7 @@ public class GuiStyleEditor extends GuiPopUpDialogBase<GuiStyleEditor> {
                     }
                 });
                 showHide.setHoverText(element -> I18n.get(subsShown ? "pi.style.hide_subs.txt" : "pi.style.show_subs.txt"));
-                showHide.addChild(new GuiTexture(0, 16, 7, 4, PITextures.PI_PARTS).setYPos(4).setXPosMod((guiTexture, integer) -> showHide.xPos() + 2).setTexXGetter(() -> subsShown ? 24 : 16));
+                showHide.addChild(new GuiTexture(0, 16, 7, 4, PITextures.PI_PARTS).setYPos(4).setXPosMod((guiTexture, integer) -> showHide.xMin() + 2).setTexXGetter(() -> subsShown ? 24 : 16));
                 addChild(showHide);
             }
 
@@ -417,7 +414,7 @@ public class GuiStyleEditor extends GuiPopUpDialogBase<GuiStyleEditor> {
             //Dropdown Items
             if (subsShown) {
                 int i = yPos();
-                for (GuiElement e : childElements) if (e.yPos() > i) i = e.yPos();
+                for (GuiElement e : childElements) if (e.yMin() > i) i = e.yMin();
                 drawBorderedRect(xPos() + 4, yPos() + propSize - 2, 3, (i - yPos()) - 4, 2, 0, 0xFF000000);
             }
             drawBorderedRect(xPos() - 3, yPos() + 4, 3, 3, 2, 0, 0xFF000000);

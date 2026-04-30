@@ -22,6 +22,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.internal.Streams;
 import com.google.gson.stream.JsonWriter;
+import com.mojang.blaze3d.systems.RenderSystem;
 
 import codechicken.lib.colour.Colour;
 import codechicken.lib.colour.ColourARGB;
@@ -863,7 +864,8 @@ public class StyleHandler {
                 LogHelper.error("StyleHandler: Attempt to retrieve un-defined colour prop for " + baseProp);
             }
             else {
-                colour.getColour().glColour();
+                Colour c = colour.getColour();
+                RenderSystem.setShaderColor(c.rF(), c.gF(), c.bF(), c.aF()); //TODO: Check if glColor() replacement is correct, probably not.
             }
         }
 

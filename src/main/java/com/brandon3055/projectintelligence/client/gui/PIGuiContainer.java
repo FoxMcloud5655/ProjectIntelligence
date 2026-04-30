@@ -1,21 +1,18 @@
 package com.brandon3055.projectintelligence.client.gui;
 
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElementManager;
-import com.brandon3055.brandonscore.client.gui.modulargui.IModularGui;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiManipulable;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiManipulable.PositionRestraint;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
 import com.brandon3055.projectintelligence.client.DisplayController;
 import com.brandon3055.projectintelligence.client.gui.guielements.GuiPartMDWindow;
 import com.brandon3055.projectintelligence.client.gui.guielements.GuiPartMenu;
 import com.brandon3055.projectintelligence.client.gui.guielements.GuiPartPageList;
+
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiManipulable;
+import codechicken.lib.gui.modular.elements.GuiManipulable.PositionRestraint;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.util.InputMappings;
-
-import java.io.IOException;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 /**
  * Created by brandon3055 on 7/25/2018.
@@ -191,7 +188,7 @@ public class PIGuiContainer implements IModularGui<Screen> {
 
     public void pageListMotionUpdate() {
         if (mdWindow != null && pageList != null) {
-            mdWindow.setPosAndSize(pageList.maxXPos(), mdWindow.yPos(), xSize - pageList.xSize(), mdWindow.ySize());
+            mdWindow.setPosAndSize(pageList.maxXPos(), mdWindow.yMin(), xSize - pageList.xSize(), mdWindow.ySize());
             mdWindow.reloadElement();
         }
     }

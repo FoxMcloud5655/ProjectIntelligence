@@ -1,12 +1,8 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import codechicken.lib.math.MathHelper;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiPopUpDialogBase;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.*;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
+import java.io.File;
+import java.util.function.Supplier;
+
 import com.brandon3055.brandonscore.utils.Utils;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
 import com.brandon3055.projectintelligence.client.PITextures;
@@ -15,18 +11,17 @@ import com.brandon3055.projectintelligence.client.gui.PIConfig;
 import com.brandon3055.projectintelligence.client.gui.PIPartRenderer;
 import com.brandon3055.projectintelligence.docmanagement.DocumentationManager;
 import com.brandon3055.projectintelligence.docmanagement.LanguageManager;
+
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiTextField;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import codechicken.lib.math.MathHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.SimpleSound;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.util.SoundEvents;
-import net.minecraft.util.text.TextFormatting;
-
-import java.io.File;
-import java.io.IOException;
-import java.util.function.Supplier;
-
-import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.*;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.sounds.SoundEvents;
 
 /**
  * Created by brandon3055 on 12/08/2017.
@@ -293,7 +288,7 @@ public class GuiPIConfig extends GuiPopUpDialogBase<GuiPIConfig> {
         //Add Search Box
         GuiTextField filter = new GuiTextField();
         langSelect.addChild(filter);
-        filter.setSize(langSelect.xSize() - 4, 14).setPos(langSelect.xPos() + 2, langSelect.maxYPos() - 16);
+        filter.setSize(langSelect.xSize() - 4, 14).setPos(langSelect.xMin() + 2, langSelect.maxYPos() - 16);
 //        filter.setListener((event, eventSource) -> langSelect.reloadElement());
         filter.setChangeListener(() -> langSelect.reloadElement());
         langSelect.setSelectionFilter(item -> {

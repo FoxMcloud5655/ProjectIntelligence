@@ -1,23 +1,21 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiLabel;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiTexture;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
+import javax.annotation.Nullable;
+
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
 import com.brandon3055.projectintelligence.client.PITextures;
 import com.brandon3055.projectintelligence.client.StyleHandler;
 import com.brandon3055.projectintelligence.client.gui.PIConfig;
 import com.brandon3055.projectintelligence.client.gui.PIGuiContainer;
 import com.brandon3055.projectintelligence.client.gui.PIPartRenderer;
+
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.util.text.TextFormatting;
-
-import javax.annotation.Nullable;
-import java.io.IOException;
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 31/08/2016.
@@ -76,7 +74,7 @@ public class GuiPartMenu extends GuiElement<GuiPartMenu> {
         settingsTex.setPostDrawCallback(IDrawCallback::resetColour);
         settingsButton.addChild(settingsTex);
         settingsButton.addAndFireReloadCallback(guiButton -> {
-            guiButton.setPos(closeButton.xPos() - guiButton.xSize() - 4, yPos() + 3);
+            guiButton.setPos(closeButton.xMin() - guiButton.xSize() - 4, yPos() + 3);
         });
 //        settingsButton.setRectBorderColourGetter((hovering, disabled) -> 0);
 //        settingsButton.setRectFillColourGetter((hovering, disabled) -> 0);
@@ -88,7 +86,7 @@ public class GuiPartMenu extends GuiElement<GuiPartMenu> {
         maximizeTex.setPreDrawCallback((minecraft, mouseX, mouseY, partialTicks, mouseOver) -> sizeBtnProps.glColour(mouseOver));
         maximizeTex.setPostDrawCallback(IDrawCallback::resetColour);
         maximizeButton.addChild(maximizeTex);
-        maximizeButton.addAndFireReloadCallback(guiButton -> guiButton.setPos(settingsButton.xPos() - guiButton.xSize() - 4, yPos() + 3));
+        maximizeButton.addAndFireReloadCallback(guiButton -> guiButton.setPos(settingsButton.xMin() - guiButton.xSize() - 4, yPos() + 3));
 //        maximizeButton.setRectBorderColourGetter((hovering, disabled) -> 0);
 //        maximizeButton.setRectFillColourGetter((hovering, disabled) -> 0);
         maximizeButton.setEnabledCallback(() -> PIConfig.screenMode > 0);
@@ -99,7 +97,7 @@ public class GuiPartMenu extends GuiElement<GuiPartMenu> {
         minimizeTex.setPreDrawCallback((minecraft, mouseX, mouseY, partialTicks, mouseOver) -> sizeBtnProps.glColour(mouseOver));
         minimizeTex.setPostDrawCallback(IDrawCallback::resetColour);
         minimizeButton.addChild(minimizeTex);
-        minimizeButton.addAndFireReloadCallback(guiButton -> guiButton.setPos(maximizeButton.xPos() - guiButton.xSize() - 4, yPos() + 3));
+        minimizeButton.addAndFireReloadCallback(guiButton -> guiButton.setPos(maximizeButton.xMin() - guiButton.xSize() - 4, yPos() + 3));
 //        minimizeButton.setRectBorderColourGetter((hovering, disabled) -> 0);
 //        minimizeButton.setRectFillColourGetter((hovering, disabled) -> 0);
         minimizeButton.setEnabledCallback(() -> PIConfig.screenMode < 6);

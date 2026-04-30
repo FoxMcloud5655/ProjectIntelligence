@@ -1,11 +1,9 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import codechicken.lib.reflect.ObfMapping;
+import java.util.Collections;
+import java.util.LinkedList;
+
 import com.brandon3055.brandonscore.BrandonsCore;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.*;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
 import com.brandon3055.brandonscore.lib.DLRSCache;
 import com.brandon3055.brandonscore.utils.Utils;
 import com.brandon3055.projectintelligence.client.DisplayController;
@@ -21,28 +19,24 @@ import com.brandon3055.projectintelligence.docmanagement.LanguageManager.PageLan
 import com.brandon3055.projectintelligence.docmanagement.ModStructurePage;
 import com.brandon3055.projectintelligence.utils.LogHelper;
 import com.google.gson.JsonObject;
-
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.block.Blocks;
+
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiEntityRenderer;
+import codechicken.lib.gui.modular.elements.GuiTextField;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import net.covers1624.quack.gson.JsonUtils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-
-import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.Entity;
-
-import net.minecraft.entity.EntityType;
-import net.minecraft.inventory.EquipmentSlotType;
-
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.JsonUtils;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.text.TextFormatting;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import java.util.Collections;
-import java.util.LinkedList;
-
-import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.*;
 
 /**
  * Created by brandon3055 on 21/08/2017.
@@ -138,7 +132,7 @@ public class PageButton extends GuiButton {
             addChild(langButton);
             langButton.onPressed(() -> openLanguageSelector(LanguageManager.isModLangOverridden(page.getModid())));
 
-            langButtonTexture = new GuiTexture(10, 10, PITextures.PI_PARTS).setXPosMod((guiButton, integer) -> label.maxXPos() - 13).setYPos(langButton.yPos() + 1/*yPos() + 2*/);
+            langButtonTexture = new GuiTexture(10, 10, PITextures.PI_PARTS).setXPosMod((guiButton, integer) -> label.maxXPos() - 13).setYPos(langButton.yMin() + 1/*yPos() + 2*/);
             langButtonTexture.setTexSizeOverride(13, 14);
             langButtonTexture.zOffset += 10;
             langButton.addChild(langButtonTexture);
@@ -164,14 +158,14 @@ public class PageButton extends GuiButton {
                     public void renderElement(Minecraft minecraft, int mouseX, int mouseY, float partialTicks) {
                         super.renderElement(minecraft, mouseX, mouseY, partialTicks);
                         RenderSystem.pushMatrix();
-                        RenderSystem.translated(label.xPos() + 1, PageButton.this.yPos() + 1, 0);
+                        RenderSystem.translated(label.xMin() + 1, PageButton.this.yMin() + 1, 0);
                         RenderSystem.scaled(0.5, 0.5, 1);
                         drawString(fontRenderer, text, 0, 0, 0xFF5050, pageButtonProps.textShadow());
                         RenderSystem.popMatrix();
                     }
                 };
                 versOverLabel.setYPos(yPos() + 1);
-                versOverLabel.setXPosMod(() -> label.xPos() + 1);
+                versOverLabel.setXPosMod(() -> label.xMin() + 1);
                 versOverLabel.setSize((int) (fontRenderer.getSplitter().stringWidth(text) / 2), 4);
                 versOverLabel.setHoverText(ChatFormatting.RED + I18n.get("pi.pagebtn.version_override"), ChatFormatting.BLUE + I18n.get("pi.pagebtn.version_override.info"));
                 versOverLabel.onPressed(() -> openVersionSelector());
@@ -254,7 +248,7 @@ public class PageButton extends GuiButton {
             } else {
                 icon.setSize(18, 18);
                 if (ci.drawSlot && !(icon instanceof GuiTexture)) {
-                    icon.addChild(new GuiSlotRender().setYPos(icon.yPos()).setXPosMod((guiSlotRender, integer) -> icon.xPos()).setSize(18, 18));
+                    icon.addChild(new GuiSlotRender().setYPos(icon.yMin()).setXPosMod((guiSlotRender, integer) -> icon.xMin()).setSize(18, 18));
                 }
                 icons.add(icon);
             }
@@ -417,7 +411,7 @@ public class PageButton extends GuiButton {
         //Add Search Box
         GuiTextField filter = new GuiTextField();
         langSelect.addChild(filter);
-        filter.setSize(langSelect.xSize() - 4, 14).setPos(langSelect.xPos() + 2, langSelect.maxYPos() - 16);
+        filter.setSize(langSelect.xSize() - 4, 14).setPos(langSelect.xMin() + 2, langSelect.maxYPos() - 16);
 //        filter.setListener((event, eventSource) -> langSelect.reloadElement());
         filter.setChangeListener(() -> langSelect.reloadElement());
         langSelect.setSelectionFilter(item -> {
@@ -467,7 +461,7 @@ public class PageButton extends GuiButton {
             //Add Search Box
             GuiTextField filter = new GuiTextField();
             versionSelect.addChild(filter);
-            filter.setSize(versionSelect.xSize() - 4, 14).setPos(versionSelect.xPos() + 2, versionSelect.maxYPos() - 16);
+            filter.setSize(versionSelect.xSize() - 4, 14).setPos(versionSelect.xMin() + 2, versionSelect.maxYPos() - 16);
 //            filter.setListener((event, eventSource) -> versionSelect.reloadElement());
             filter.setChangeListener(() -> versionSelect.reloadElement());
             versionSelect.setSelectionFilter(item -> {

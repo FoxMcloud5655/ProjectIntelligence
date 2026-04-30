@@ -1,22 +1,21 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.IModularGui;
+import static com.brandon3055.projectintelligence.docmanagement.PIUpdateManager.UpdateStage.*;
+
+import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
+
 import com.brandon3055.brandonscore.lib.FileDownloadManager;
 import com.brandon3055.brandonscore.lib.Pair;
 import com.brandon3055.brandonscore.utils.MathUtils;
 import com.brandon3055.projectintelligence.client.StyleHandler;
 import com.brandon3055.projectintelligence.docmanagement.PIUpdateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
+
+import codechicken.lib.gui.modular.elements.GuiElement;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.I18n;
-
-import java.io.File;
-import java.util.HashMap;
-import java.util.Map;
-
-import static com.brandon3055.projectintelligence.docmanagement.PIUpdateManager.UpdateStage.INACTIVE;
-import static com.brandon3055.projectintelligence.docmanagement.PIUpdateManager.UpdateStage.RELOAD_DOCUMENTATION;
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 7/21/2018.

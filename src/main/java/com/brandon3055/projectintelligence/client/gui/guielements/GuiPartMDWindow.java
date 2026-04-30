@@ -1,14 +1,12 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import codechicken.lib.math.MathHelper;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiSlideControl;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiTexture;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
-import com.brandon3055.brandonscore.client.gui.modulargui.markdown.MDElementContainer;
-import com.brandon3055.brandonscore.client.gui.modulargui.markdown.MDElementFactory;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.checkerframework.checker.units.qual.C;
+
 import com.brandon3055.brandonscore.client.gui.modulargui.markdown.reader.PiMarkdownReader;
 import com.brandon3055.projectintelligence.client.DisplayController;
 import com.brandon3055.projectintelligence.client.DisplayController.TabData;
@@ -23,17 +21,14 @@ import com.brandon3055.projectintelligence.docmanagement.RootPage;
 import com.brandon3055.projectintelligence.utils.LogHelper;
 import com.google.common.collect.Lists;
 import com.mojang.blaze3d.systems.RenderSystem;
+
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import codechicken.lib.math.MathHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.util.text.TextFormatting;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
-import static com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiSlideControl.SliderRotation.VERTICAL;
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 10/07/2017.
@@ -190,20 +185,20 @@ public class GuiPartMDWindow extends GuiElement<GuiPartMDWindow> {
 
             scrollBar = new GuiSlideControl(VERTICAL);
             scrollBar.setXPosMod((guiSlideControl, integer) -> mdWindow.maxXPos() - scrollBar.xSize() - 3);
-            scrollBar.setYPosMod((guiSlideControl, integer) -> mdWindow.yPos() + 14);
+            scrollBar.setYPosMod((guiSlideControl, integer) -> mdWindow.yMin() + 14);
             scrollBar.setXSize(8);
 
             scrollBar.setBackgroundElement(scrollRenderer.asElement().setHoverStateSupplier(() -> scrollBar.isDragging()));
             scrollBar.setSliderElement(scrollSlideRenderer.asElement().setHoverStateSupplier(() -> scrollBar.isDragging()));
-            scrollBar.getBackgroundElement().setXPosMod((o, integer) -> scrollBar.xPos()).setYPosMod((o, integer) -> scrollBar.yPos());
+            scrollBar.getBackgroundElement().setXPosMod((o, integer) -> scrollBar.xMin()).setYPosMod((o, integer) -> scrollBar.yMin());
             scrollBar.getSliderElement().setXPosMod((o, integer) -> scrollBar.getInsetRect().x);
             scrollBar.setInputListener(guiSlideControl -> tabData.scrollPosition = guiSlideControl.getRawPos());
 
 
-            scrollElement = new GuiScrollElement();//mdWindow.xPos(), mdWindow.yPos() + 12, mdWindow.xSize(), mdWindow.ySize() - 12);
+            scrollElement = new GuiScrollElement();//mdWindow.xMin(), mdWindow.yMin() + 12, mdWindow.xSize(), mdWindow.ySize() - 12);
             scrollElement.setVerticalScrollBar(scrollBar);
             scrollElement.setAllowedScrollAxes(true, false);
-            scrollElement.setXPosMod((e, i) -> mdWindow.xPos()).setYPosMod((e, i) -> mdWindow.yPos() + 12);
+            scrollElement.setXPosMod((e, i) -> mdWindow.xMin()).setYPosMod((e, i) -> mdWindow.yMin() + 12);
             scrollElement.setXSizeMod((e, i) -> mdWindow.xSize()).setYSizeMod((e, i) -> mdWindow.ySize() - 12);
             scrollElement.setEnabledCallback(() -> controller.getActiveTab() == tabData);
             //This padding makes room for the scroll bar and insets the top and bottom of the md container
@@ -278,7 +273,7 @@ public class GuiPartMDWindow extends GuiElement<GuiPartMDWindow> {
         public boolean mouseDragged(double mouseX, double mouseY, int clickedMouseButton, double dragX, double dragY) {
             if (isDragging) {
                 int tabWidth = Math.min(130, mdWindow.xSize() / controller.getOpenTabs().size());
-                int xPos = mdWindow.xPos() + (controller.getOpenTabs().indexOf(tabData) * tabWidth);
+                int xPos = mdWindow.xMin() + (controller.getOpenTabs().indexOf(tabData) * tabWidth);
                 double dragAmount = xPos - (mouseX - dragOffset);
                 if (Math.abs(dragAmount) > (xSize() * 0.5)) {
                     controller.dragTab(tabData, dragAmount > 0 ? -1 : 1);
@@ -306,7 +301,7 @@ public class GuiPartMDWindow extends GuiElement<GuiPartMDWindow> {
                 setXSize(tabWidth);
             }
 
-            int xPos = mdWindow.xPos() + (controller.getOpenTabs().indexOf(tabData) * tabWidth);
+            int xPos = mdWindow.xMin() + (controller.getOpenTabs().indexOf(tabData) * tabWidth);
             if (xPos() != xPos) {
                 if (!animated) {
                     setXPos(xPos);
@@ -332,7 +327,7 @@ public class GuiPartMDWindow extends GuiElement<GuiPartMDWindow> {
             boolean selected = scrollElement.isEnabled();
 
             if (isDragging) {
-                renderX = MathHelper.clip(mouseX - dragOffset, mdWindow.xPos(), mdWindow.maxXPos() - xSize());
+                renderX = MathHelper.clip(mouseX - dragOffset, mdWindow.xMin(), mdWindow.maxXPos() - xSize());
                 zOffset += 10;
             }
 

@@ -1,14 +1,21 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
+import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.BORDER;
+import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.BORDER_HOVER;
+import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.COLOUR;
+import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.HOVER;
+import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.TEXT_COLOUR;
+import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.TEXT_HOVER;
+import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.VANILLA_TEXTURE;
+
 import com.brandon3055.brandonscore.client.ResourceHelperBC;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
 import com.brandon3055.projectintelligence.client.PITextures;
 import com.brandon3055.projectintelligence.client.StyleHandler;
 import com.brandon3055.projectintelligence.client.gui.PIPartRenderer;
 import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.Minecraft;
 
-import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.*;
+import codechicken.lib.gui.modular.elements.GuiButton;
+import net.minecraft.client.Minecraft;
 
 /**
  * Created by brandon3055 on 14/08/2017.

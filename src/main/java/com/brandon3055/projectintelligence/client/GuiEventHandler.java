@@ -1,27 +1,21 @@
 package com.brandon3055.projectintelligence.client;
 
-import com.brandon3055.brandonscore.integration.JeiHelper;
+import java.util.List;
+
 import com.brandon3055.projectintelligence.api.PiAPI;
 import com.brandon3055.projectintelligence.client.gui.GuiInGuiRenderer;
 import com.brandon3055.projectintelligence.client.keybinding.KeyInputHandler;
 import com.mojang.blaze3d.systems.RenderSystem;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screen.inventory.ContainerScreen;
-import net.minecraft.client.util.InputMappings;
-import net.minecraft.inventory.container.Slot;
-import net.minecraft.item.ItemStack;
-import net.minecraft.world.gen.feature.IFeatureConfig;
-import net.minecraftforge.client.event.GuiContainerEvent;
-import net.minecraftforge.client.event.GuiOpenEvent;
-import net.minecraftforge.client.event.GuiScreenEvent;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RenderTooltipEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-
-import java.io.IOException;
-import java.util.List;
 
 /**
  * Created by brandon3055 on 7/26/2018.

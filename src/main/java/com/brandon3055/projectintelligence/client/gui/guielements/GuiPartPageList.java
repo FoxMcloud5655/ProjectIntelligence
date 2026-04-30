@@ -1,14 +1,12 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import codechicken.lib.colour.Colour;
-import codechicken.lib.math.MathHelper;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiPopUpDialogBase;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiSlideControl;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiTextField;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiTexture;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedList;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
 import com.brandon3055.brandonscore.utils.DataUtils;
 import com.brandon3055.projectintelligence.client.DisplayController;
 import com.brandon3055.projectintelligence.client.PITextures;
@@ -22,21 +20,16 @@ import com.brandon3055.projectintelligence.docmanagement.ContentRelation;
 import com.brandon3055.projectintelligence.docmanagement.DocumentationManager;
 import com.brandon3055.projectintelligence.docmanagement.DocumentationPage;
 import com.brandon3055.projectintelligence.docmanagement.RootPage;
+
+import codechicken.lib.colour.Colour;
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiTextField;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import codechicken.lib.math.MathHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.util.text.Style;
-
-import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.LinkedList;
-import java.util.List;
-
-import static com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement.ListMode.VERT_LOCK_POS;
-import static com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiSlideControl.SliderRotation.VERTICAL;
-import static com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign.LEFT;
-import static com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign.TextRotation.NORMAL;
-import static com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign.TextRotation.ROT_CC;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.network.chat.Style;
 
 /**
  * Created by brandon3055 on 10/07/2017.
@@ -163,7 +156,7 @@ public class GuiPartPageList extends GuiElement<GuiPartPageList> {
 
         scrollBar.setBackgroundElement(scrollRenderer.asElement().setHoverStateSupplier(() -> scrollBar.isDragging()));
         scrollBar.setSliderElement(scrollSlideRenderer.asElement().setHoverStateSupplier(() -> scrollBar.isDragging()));
-        scrollBar.getBackgroundElement().setXPosMod((o, integer) -> scrollBar.xPos()).setYPosMod((o, integer) -> scrollBar.yPos());
+        scrollBar.getBackgroundElement().setXPosMod((o, integer) -> scrollBar.xMin()).setYPosMod((o, integer) -> scrollBar.yMin());
         scrollBar.getSliderElement().setXPosMod((o, integer) -> scrollBar.getInsetRect().x);
         scrollBar.setEnabledCallback(() -> extended);
 
@@ -204,19 +197,19 @@ public class GuiPartPageList extends GuiElement<GuiPartPageList> {
         settingsTex.setPostDrawCallback(IDrawCallback::resetColour);
         searchSettings.addChild(settingsTex);
         searchSettings.setXPosMod(() -> searchBox.maxXPos() + 2);
-        searchSettings.addAndFireReloadCallback(guiButton -> guiButton.setYPos(searchBox.yPos()));
+        searchSettings.addAndFireReloadCallback(guiButton -> guiButton.setYPos(searchBox.yMin()));
         searchSettings.onPressed(() -> {
             GuiPopUpDialogBase dialog = new GuiPopUpDialogBase(this);
             dialog.setSize(searchBox.xSize(), (SearchMode.values().length * 13) + 5);
             dialog.addChild(new StyledGuiRect("user_dialogs").setPosAndSize(dialog));
-            dialog.setPos(searchBox.xPos(), searchBox.yPos() - dialog.ySize());
+            dialog.setPos(searchBox.xMin(), searchBox.yMin() - dialog.ySize());
 
-            int y = dialog.yPos() + 3;
+            int y = dialog.yMin() + 3;
             for (SearchMode mode : SearchMode.values()) {
                 StyledGuiButton button = new StyledGuiButton("user_dialogs.button_style");
                 button.setTrim(false);
                 button.setText(I18n.get(mode.getUnlocalizedName()));
-                button.setPos(dialog.xPos() + 3, y).setSize(dialog.xSize() - 6, 12);
+                button.setPos(dialog.xMin() + 3, y).setSize(dialog.xSize() - 6, 12);
                 button.setToggleMode(true).setToggleStateSupplier(() -> PIConfig.searchMode == mode);
                 button.onPressed(() -> changeSearchMode(mode));
                 dialog.addChild(button);
@@ -480,7 +473,7 @@ public class GuiPartPageList extends GuiElement<GuiPartPageList> {
     @Override
     public boolean charTyped(char typedChar, int keyCode) {
         if (keyCode == 14 && !backButton.isDisabled() && backButton.isEnabled()) {
-            backButton.onPressed(backButton.xPos() + 1, backButton.yPos() + 1, 0);
+            backButton.onPressed(backButton.xMin() + 1, backButton.yMin() + 1, 0);
         }
         return super.charTyped(typedChar, keyCode);
     }

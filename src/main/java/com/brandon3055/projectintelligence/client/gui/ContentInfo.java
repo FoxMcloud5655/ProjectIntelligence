@@ -1,16 +1,16 @@
 package com.brandon3055.projectintelligence.client.gui;
 
-import codechicken.lib.colour.Colour;
-import codechicken.lib.util.ArrayUtils;
+import java.util.function.Supplier;
+
 import com.brandon3055.brandonscore.lib.StringyStacks;
 import com.brandon3055.projectintelligence.docmanagement.ContentRelation;
 import com.brandon3055.projectintelligence.utils.LogHelper;
 import com.google.gson.JsonObject;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.JsonUtils;
 
-
-import java.util.function.Supplier;
+import codechicken.lib.colour.Colour;
+import codechicken.lib.util.ArrayUtils;
+import net.covers1624.quack.gson.JsonUtils;
+import net.minecraft.world.item.ItemStack;
 
 //I prefer to just pretend this class does not exist... Just dont look at it and its not a problem!
 public class ContentInfo {

@@ -1,52 +1,44 @@
 package com.brandon3055.projectintelligence.client.gui;
 
-import codechicken.lib.math.MathHelper;
-import codechicken.lib.util.ArrayUtils;
-import com.brandon3055.brandonscore.client.BCSprites;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElementManager;
-import com.brandon3055.brandonscore.client.gui.modulargui.ModularGuiContainer;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.*;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
-import com.brandon3055.brandonscore.integration.JeiHelper;
-import com.brandon3055.brandonscore.lib.DLRSCache;
-import com.brandon3055.brandonscore.lib.DLResourceLocation;
-import com.brandon3055.brandonscore.lib.StringyStacks;
-import com.brandon3055.brandonscore.utils.Utils;
-import com.brandon3055.projectintelligence.client.PITextures;
-import com.google.common.collect.Lists;
-import com.google.common.collect.Sets;
-import com.mojang.blaze3d.matrix.MatrixStack;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.entity.Entity;
+import static com.brandon3055.projectintelligence.client.gui.ContentInfo.ContentType.*;
 
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.player.PlayerEntity;
-
-
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.inventory.EquipmentSlotType;
-import net.minecraft.inventory.container.Container;
-import net.minecraft.inventory.container.ContainerType;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.text.StringTextComponent;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fluids.*;
-import net.minecraftforge.registries.ForgeRegistries;
-
-
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import static com.brandon3055.projectintelligence.client.gui.ContentInfo.ContentType.*;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
+import com.brandon3055.brandonscore.lib.DLRSCache;
+import com.brandon3055.brandonscore.lib.DLResourceLocation;
+import com.brandon3055.brandonscore.lib.StringyStacks;
+import com.brandon3055.brandonscore.utils.Utils;
+import com.brandon3055.projectintelligence.client.PITextures;
+import com.brandon3055.projectintelligence.client.gui.GuiContentSelect.SelectMode;
+import com.google.common.collect.Lists;
+import com.google.common.collect.Sets;
+
+import codechicken.lib.gui.modular.ModularGuiContainer;
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiEntityRenderer;
+import codechicken.lib.gui.modular.elements.GuiTextField;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import codechicken.lib.math.MathHelper;
+import codechicken.lib.util.ArrayUtils;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Created by brandon3055 on 20/11/2017.
@@ -175,7 +167,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
             stackRenderer.setSizeModifiers((guiStackIcon, integer) -> contentInfo.size, (guiStackIcon, integer) -> contentInfo.size);
             stackRenderer.setToolTip(contentInfo.drawHover);
             stackRenderer.addSlotBackground();
-            stackRenderer.getBackground().setEnabledCallback(() -> contentInfo.drawSlot).setXPosMod((o, o2) -> stackRenderer.xPos());
+            stackRenderer.getBackground().setEnabledCallback(() -> contentInfo.drawSlot).setXPosMod((o, o2) -> stackRenderer.xMin());
             container.addChild(stackRenderer);
         }
 
@@ -329,7 +321,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
             GuiButton pickFluid = new GuiButton("Find Fluid").setVanillaButtonRender(true).setSize(95, 14).setPos(guiLeft() + 124, guiTop() + 187);
             container.addChild(pickFluid);
             pickFluid.onPressed(() -> openFluidSelector(pickFluid, update));
-            icon.setPos(guiLeft() + 5, pickFluid.yPos());
+            icon.setPos(guiLeft() + 5, pickFluid.yMin());
         }
     }
 
@@ -376,7 +368,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
         fieldLabel.setTextColour(0).setShadow(false);
 
         GuiTextField textField = new GuiTextField();
-        textField.setSize(50, 14).setPos(fieldLabel.maxXPos() + 2, fieldLabel.yPos());
+        textField.setSize(50, 14).setPos(fieldLabel.maxXPos() + 2, fieldLabel.yMin());
 //        textField.setListener((event, eventSource) -> onChange.accept(textField));
         textField.setChangeListener(() -> onChange.accept(textField));
         textField.addChild(fieldLabel);
@@ -387,7 +379,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
             contentInfo.sizePercent = !contentInfo.sizePercent;
             textField.setValidator(s -> s.isEmpty() || Utils.validInteger(s));
         });
-        percent.setSize(20, 14).setPos(textField.maxXPos() + 2, fieldLabel.yPos());
+        percent.setSize(20, 14).setPos(textField.maxXPos() + 2, fieldLabel.yMin());
         percent.setHoverText("If enabled this value becomes a percentage value between 0 and 100 where a value of say 50 would be half of the width of the gui");
         percent.setVanillaButtonRender(true);
         fieldLabel.addChild(percent);
@@ -403,7 +395,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
         fieldLabel.setTextColour(0).setShadow(false);
 
         GuiTextField textField = new GuiTextField();
-        textField.setSize(50, 14).setPos(fieldLabel.maxXPos() + 2, fieldLabel.yPos());
+        textField.setSize(50, 14).setPos(fieldLabel.maxXPos() + 2, fieldLabel.yMin());
 //        textField.setListener((event, eventSource) -> onChange.accept(Utils.parseInt(textField.getText())));
         textField.setChangeListener(text -> onChange.accept(Utils.parseInt(text)));
         textField.addChild(fieldLabel);
@@ -421,7 +413,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
         fieldLabel.setTextColour(0).setShadow(false);
 
         GuiTextField textField = new GuiTextField();
-        textField.setSize(50, 14).setPos(fieldLabel.maxXPos() + 2, fieldLabel.yPos());
+        textField.setSize(50, 14).setPos(fieldLabel.maxXPos() + 2, fieldLabel.yMin());
 //        textField.setListener((event, eventSource) -> onChange.accept(Utils.parseDouble(textField.getText())));
         textField.setChangeListener(text -> onChange.accept(Utils.parseDouble(text)));
         textField.addChild(fieldLabel);
@@ -494,7 +486,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
 
         GuiTextField filter = new GuiTextField();
         selector.addChild(filter);
-        filter.setSize(selector.xSize(), 14).setPos(selector.xPos(), selector.maxYPos() - 12);
+        filter.setSize(selector.xSize(), 14).setPos(selector.xMin(), selector.maxYPos() - 12);
 
         Runnable reload = () -> {
             selector.clearItems();
@@ -539,7 +531,7 @@ public class GuiContentSelect extends ModularGuiContainer<Container> {
 
         GuiTextField filter = new GuiTextField();
         selector.addChild(filter);
-        filter.setSize(selector.xSize(), 14).setPos(selector.xPos(), selector.maxYPos() - 12);
+        filter.setSize(selector.xSize(), 14).setPos(selector.xMin(), selector.maxYPos() - 12);
 
         Runnable reload = () -> {
             selector.clearItems();

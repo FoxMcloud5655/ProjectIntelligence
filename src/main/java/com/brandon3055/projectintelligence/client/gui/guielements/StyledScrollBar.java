@@ -1,12 +1,9 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiSlideControl;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiBorderedRect;
 import com.brandon3055.projectintelligence.client.StyleHandler;
-import net.minecraft.client.Minecraft;
 
-import static com.brandon3055.projectintelligence.client.StyleHandler.StyleType.*;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import net.minecraft.client.Minecraft;
 
 /**
  * Created by brandon3055 on 22/08/2017.

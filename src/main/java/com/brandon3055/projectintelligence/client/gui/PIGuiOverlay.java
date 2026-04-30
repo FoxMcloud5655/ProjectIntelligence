@@ -1,19 +1,9 @@
 package com.brandon3055.projectintelligence.client.gui;
 
-import codechicken.lib.math.MathHelper;
-import com.brandon3055.brandonscore.client.BCSprites;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElementManager;
-import com.brandon3055.brandonscore.client.gui.modulargui.IModularGui;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiPopUpDialogBase;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiSlideControl;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiBorderedRect;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiTexture;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
-import com.brandon3055.brandonscore.client.gui.modulargui.markdown.MDElementContainer;
-import com.brandon3055.brandonscore.client.gui.modulargui.markdown.MDElementFactory;
+import java.awt.Rectangle;
+import java.util.Arrays;
+import java.util.List;
+
 import com.brandon3055.brandonscore.client.gui.modulargui.markdown.reader.PiMarkdownReader;
 import com.brandon3055.brandonscore.client.render.RenderUtils;
 import com.brandon3055.projectintelligence.api.PiAPI;
@@ -26,21 +16,16 @@ import com.brandon3055.projectintelligence.docmanagement.DocumentationPage;
 import com.brandon3055.projectintelligence.docmanagement.RootPage;
 import com.brandon3055.projectintelligence.registry.GuiDocRegistry.GuiDocHelper;
 import com.google.common.collect.Lists;
-import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.IVertexBuilder;
+
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.gui.modular.elements.GuiTexture;
+import codechicken.lib.math.MathHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.entity.model.BookModel;
-import net.minecraft.client.resources.I18n;
-
-import java.awt.*;
-import java.util.Arrays;
-import java.util.List;
-
-import static com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiSlideControl.SliderRotation.VERTICAL;
+import net.minecraft.client.model.BookModel;
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 7/25/2018.
@@ -462,11 +447,11 @@ public class PIGuiOverlay implements IModularGui<Screen> {
             GuiPopUpDialogBase dialog = new GuiPopUpDialogBase(this);
             dialog.setSize(heading.xSize(), ((guiDocHelper.getPages().size() - 1) * 10) + 2);
             dialog.addChild(new GuiBorderedRect().setFillColour(headerProps.background())).setPosAndSize(dialog);
-            dialog.setPos(heading.xPos(), heading.maxYPos() + 1);
+            dialog.setPos(heading.xMin(), heading.maxYPos() + 1);
             dialog.setCloseOnOutsideClick(true);
             dialog.setCloseOnCapturedClick(true);
 
-            int y = dialog.yPos() + 1;
+            int y = dialog.yMin() + 1;
             for (String pageURI : guiDocHelper.getPages()) {
                 if (guiDocHelper.getSelected().equals(pageURI)) continue;
                 DocumentationPage page = DocumentationManager.getPage(pageURI);
@@ -475,7 +460,7 @@ public class PIGuiOverlay implements IModularGui<Screen> {
                 button.setAlignment(GuiAlign.CENTER);
                 button.setShadow(false);
                 button.setTrim(true);
-                button.setPos(dialog.xPos() + 3, y).setSize(dialog.xSize() - 6, 10);
+                button.setPos(dialog.xMin() + 3, y).setSize(dialog.xSize() - 6, 10);
                 button.setToggleMode(true).setToggleStateSupplier(() -> guiDocHelper.getSelected().equals(pageURI));
                 button.onPressed(() -> {
                     guiDocHelper.setSelected(pageURI);

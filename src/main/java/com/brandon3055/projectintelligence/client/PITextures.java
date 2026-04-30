@@ -1,7 +1,8 @@
 package com.brandon3055.projectintelligence.client;
 
 import com.brandon3055.projectintelligence.ProjectIntelligence;
-import net.minecraft.util.ResourceLocation;
+
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Created by brandon3055 on 12/08/2017.

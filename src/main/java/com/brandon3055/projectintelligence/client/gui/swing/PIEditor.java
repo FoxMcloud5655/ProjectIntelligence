@@ -5,7 +5,100 @@
  */
 package com.brandon3055.projectintelligence.client.gui.swing;
 
-import codechicken.lib.math.MathHelper;
+import static com.brandon3055.projectintelligence.client.gui.ContentInfo.ContentType.*;
+import static com.brandon3055.projectintelligence.client.gui.GuiContentSelect.SelectMode.*;
+
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Desktop;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Insets;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
+import java.awt.event.MouseWheelListener;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.Consumer;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
+
+import javax.annotation.Nullable;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListModel;
+import javax.swing.GroupLayout;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JCheckBoxMenuItem;
+import javax.swing.JColorChooser;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
+import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
+import javax.swing.JSpinner;
+import javax.swing.JSplitPane;
+import javax.swing.JTabbedPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+import javax.swing.JToolBar;
+import javax.swing.JTree;
+import javax.swing.KeyStroke;
+import javax.swing.LayoutStyle;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+import javax.swing.UIManager.LookAndFeelInfo;
+import javax.swing.WindowConstants;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.MenuEvent;
+import javax.swing.event.MenuListener;
+import javax.swing.event.PopupMenuEvent;
+import javax.swing.event.PopupMenuListener;
+import javax.swing.event.TreeSelectionEvent;
+import javax.swing.event.TreeSelectionListener;
+import javax.swing.tree.DefaultMutableTreeNode;
+import javax.swing.tree.DefaultTreeModel;
+import javax.swing.tree.DefaultTreeSelectionModel;
+import javax.swing.tree.TreePath;
+import javax.swing.tree.TreeSelectionModel;
+import javax.swing.undo.CannotUndoException;
+import javax.swing.undo.UndoManager;
+
+import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.IOUtils;
+
 import com.brandon3055.brandonscore.client.ProcessHandlerClient;
 import com.brandon3055.brandonscore.handlers.FileHandler;
 import com.brandon3055.brandonscore.integration.ModHelperBC;
@@ -18,38 +111,20 @@ import com.brandon3055.projectintelligence.client.gui.ContentInfo;
 import com.brandon3055.projectintelligence.client.gui.GuiContentSelect;
 import com.brandon3055.projectintelligence.client.gui.GuiProjectIntelligence;
 import com.brandon3055.projectintelligence.client.gui.PIConfig;
-import com.brandon3055.projectintelligence.docmanagement.*;
+import com.brandon3055.projectintelligence.docmanagement.ContentRelation;
+import com.brandon3055.projectintelligence.docmanagement.DocumentationManager;
+import com.brandon3055.projectintelligence.docmanagement.DocumentationPage;
+import com.brandon3055.projectintelligence.docmanagement.LanguageManager;
 import com.brandon3055.projectintelligence.docmanagement.LanguageManager.PageLangData;
+import com.brandon3055.projectintelligence.docmanagement.ModStructurePage;
+import com.brandon3055.projectintelligence.docmanagement.RootPage;
 import com.brandon3055.projectintelligence.utils.LogHelper;
 import com.google.common.base.Charsets;
 import com.google.common.collect.Maps;
 import com.google.gson.JsonObject;
-import net.minecraft.util.text.TextFormatting;
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.IOUtils;
 
-import javax.annotation.Nullable;
-import javax.swing.*;
-import javax.swing.UIManager.LookAndFeelInfo;
-import javax.swing.event.*;
-import javax.swing.tree.*;
-import javax.swing.undo.CannotUndoException;
-import javax.swing.undo.UndoManager;
-import java.awt.*;
-import java.awt.event.*;
-import java.io.*;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.util.*;
-import java.util.List;
-import java.util.function.Consumer;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-import java.util.stream.StreamSupport;
-
-import static com.brandon3055.projectintelligence.client.gui.ContentInfo.ContentType.*;
-import static com.brandon3055.projectintelligence.client.gui.GuiContentSelect.SelectMode.*;
+import codechicken.lib.math.MathHelper;
+import net.minecraft.ChatFormatting;
 
 /**
  * @author brand
@@ -1994,7 +2069,7 @@ public class PIEditor extends javax.swing.JFrame {
         mdTextChange(null);
     }
 
-    private void insertFormat(TextFormatting format) {
+    private void insertFormat(ChatFormatting format) {
         int start = markdownWindow.getSelectionStart();
         String selection = markdownWindow.getSelectedText();
         String fs = format.toString();
@@ -2065,7 +2140,7 @@ public class PIEditor extends javax.swing.JFrame {
         JMenu formatMenu = new JMenu("Apply Format");
         menuItems.add(formatMenu);
 
-        for (TextFormatting format : ChatFormatting.values()) {
+        for (ChatFormatting format : ChatFormatting.values()) {
             item = new JMenuItem(format.getName());
             item.addActionListener(e -> insertFormat(format));
             item.setFont(item.getFont().deriveFont(4));

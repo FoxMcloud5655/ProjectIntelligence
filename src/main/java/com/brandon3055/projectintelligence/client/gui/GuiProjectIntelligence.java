@@ -1,18 +1,19 @@
 package com.brandon3055.projectintelligence.client.gui;
 
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiManipulable;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiPopupDialogs;
 import com.brandon3055.projectintelligence.client.DisplayController;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
-import com.brandon3055.projectintelligence.client.gui.guielements.*;
+import com.brandon3055.projectintelligence.client.gui.guielements.GuiActiveDownloads;
+import com.brandon3055.projectintelligence.client.gui.guielements.GuiErrorDialog;
+import com.brandon3055.projectintelligence.client.gui.guielements.GuiNotifications;
+import com.brandon3055.projectintelligence.client.gui.guielements.GuiPIIntroduction;
+import com.brandon3055.projectintelligence.client.gui.guielements.GuiPartMenu;
 import com.brandon3055.projectintelligence.client.keybinding.KeyInputHandler;
 import com.brandon3055.projectintelligence.docmanagement.PIUpdateManager;
-import com.mojang.blaze3d.matrix.MatrixStack;
+
+import codechicken.lib.gui.modular.elements.GuiManipulable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.resources.I18n;
-import net.minecraft.client.util.InputMappings;
-import net.minecraft.util.text.TranslationTextComponent;
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 7/25/2018.
@@ -136,8 +137,8 @@ public class GuiProjectIntelligence extends Screen {
 
     private void savePosition(GuiManipulable draggable) {
         PIConfig.screenPosOverride = true;
-        PIConfig.screenPosX = draggable.xPos();
-        PIConfig.screenPosY = draggable.yPos();
+        PIConfig.screenPosX = draggable.xMin();
+        PIConfig.screenPosY = draggable.yMin();
         PIConfig.save();
     }
 
@@ -146,7 +147,7 @@ public class GuiProjectIntelligence extends Screen {
         if (PIConfig.screenMode == 0) {
             draggable.setPos(0, 0);
         }
-        if (draggable.xPos() + 100 > draggable.screenWidth) {
+        if (draggable.xMin() + 100 > draggable.screenWidth) {
             draggable.setXPos(draggable.screenWidth - 100);
             invalid = true;
         }
@@ -154,11 +155,11 @@ public class GuiProjectIntelligence extends Screen {
             draggable.setXPos(-draggable.xSize() + 100);
             invalid = true;
         }
-        if (draggable.yPos() < 0) {
+        if (draggable.yMin() < 0) {
             draggable.setYPos(0);
             invalid = true;
         }
-        if (draggable.yPos() + 100 > draggable.screenHeight) {
+        if (draggable.yMin() + 100 > draggable.screenHeight) {
             draggable.setYPos(draggable.screenHeight - 100);
             invalid = true;
         }

@@ -102,13 +102,13 @@ public class PIGuiHelper {
         urlLabel.setTextColour(StyleHandler.getInt("user_dialogs." + StyleHandler.StyleType.TEXT_COLOUR.getName()));
         urlLabel.setXSize(dialog.xSize() - 30);
         urlLabel.setHeightForText();
-        urlLabel.setPos(infoLabel.xPos(), infoLabel.maxYPos() + 10);
+        urlLabel.setPos(infoLabel.xMin(), infoLabel.maxYPos() + 10);
         dialog.addChild(urlLabel);
 
         GuiButton yesButton = new StyledGuiButton("user_dialogs." + StyleHandler.StyleType.BUTTON_STYLE.getName());
         yesButton.setText(I18n.get("pi.button.yes"));
         yesButton.setSize(80, 15);
-        yesButton.setPos(dialog.xPos() + 15, urlLabel.maxYPos() + 10);
+        yesButton.setPos(dialog.xMin() + 15, urlLabel.maxYPos() + 10);
         yesButton.onPressed(() -> Utils.openWebLink(uri));
         dialog.addChild(yesButton);
 
@@ -125,7 +125,7 @@ public class PIGuiHelper {
         cancelButton.setRelPos(copyButton, 109, 0);
         dialog.addChild(cancelButton);
 
-        dialog.setYSize((cancelButton.maxYPos() + 10) - dialog.yPos());
+        dialog.setYSize((cancelButton.maxYPos() + 10) - dialog.yMin());
         background.setPosAndSize(dialog);
         dialog.showCenter(parent.displayZLevel + 50);
     }

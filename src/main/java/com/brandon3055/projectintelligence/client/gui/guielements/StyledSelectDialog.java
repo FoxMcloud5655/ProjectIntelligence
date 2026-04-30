@@ -1,14 +1,14 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
 import com.brandon3055.brandonscore.client.ResourceHelperBC;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiSelectDialog;
 import com.brandon3055.projectintelligence.client.PITextures;
 import com.brandon3055.projectintelligence.client.StyleHandler;
 import com.brandon3055.projectintelligence.client.StyleHandler.StyleType;
 import com.brandon3055.projectintelligence.docmanagement.LanguageManager;
 import com.mojang.blaze3d.systems.RenderSystem;
+
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
 import net.minecraft.client.Minecraft;
 
 /**

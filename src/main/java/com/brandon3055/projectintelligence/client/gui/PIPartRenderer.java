@@ -47,11 +47,11 @@ public class PIPartRenderer {
     }
 
     public void render(GuiElement parent, boolean mouseOver) {
-        render(parent, parent.xPos(), parent.yPos(), parent.xSize(), parent.ySize(), mouseOver);
+        render(parent, parent.xMin(), parent.yMin(), parent.xSize(), parent.ySize(), mouseOver);
     }
 
     public void render(GuiElement parent) {
-        render(parent, parent.xPos(), parent.yPos(), parent.xSize(), parent.ySize(), false);
+        render(parent, parent.xMin(), parent.yMin(), parent.xSize(), parent.ySize(), false);
     }
 
     public void render(GuiElement parent, int x, int y, int width, int height) {

@@ -1,23 +1,15 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import codechicken.lib.math.MathHelper;
-import codechicken.lib.render.CCModel;
-import codechicken.lib.render.CCRenderState;
-import codechicken.lib.render.buffer.TransformingVertexBuilder;
-import codechicken.lib.util.SneakyUtils;
-import codechicken.lib.vec.Rotation;
-import codechicken.lib.vec.Translation;
-import codechicken.lib.vec.Vector3;
-import codechicken.lib.vec.Vertex5;
-import codechicken.lib.vec.uv.IconTransformation;
-import codechicken.lib.vec.uv.UV;
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiLabel;
-import com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign;
+import java.awt.Polygon;
+import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+
+import org.lwjgl.opengl.GL11;
+
 import com.brandon3055.brandonscore.client.render.RenderUtils;
-import com.brandon3055.brandonscore.client.utils.GuiHelperOld;
 import com.brandon3055.brandonscore.lib.DelayedTask;
 import com.brandon3055.brandonscore.utils.Utils;
 import com.brandon3055.projectintelligence.client.PITextures;
@@ -27,23 +19,23 @@ import com.brandon3055.projectintelligence.client.gui.PIConfig;
 import com.brandon3055.projectintelligence.client.gui.PIGuiContainer;
 import com.brandon3055.projectintelligence.client.gui.PIPartRenderer;
 import com.brandon3055.projectintelligence.client.keybinding.KeyInputHandler;
-import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.IVertexBuilder;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.RenderState;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import net.minecraft.client.resources.I18n;
-import org.lwjgl.opengl.GL11;
 
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import codechicken.lib.math.MathHelper;
+import codechicken.lib.render.CCModel;
+import codechicken.lib.render.CCRenderState;
+import codechicken.lib.vec.Rotation;
+import codechicken.lib.vec.Translation;
+import codechicken.lib.vec.Vector3;
+import codechicken.lib.vec.Vertex5;
+import codechicken.lib.vec.uv.UV;
+import net.covers1624.quack.util.SneakyUtils;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.resources.language.I18n;
+import net.minecraft.world.entity.Display.RenderState;
 
 /**
  * Created by brandon3055 on 7/21/2018.
@@ -209,7 +201,7 @@ public class GuiPIIntroduction extends GuiElement<GuiPIIntroduction> {
         @Override
         public void renderElement(Minecraft minecraft, int mouseX, int mouseY, float partialTicks) {
             windowRenderer.render(this);
-            drawColouredRect(title.xPos(), title.yPos() - 1, title.xSize(), title.ySize() + 1, changeShade(windowProps.colour(), -0.2));
+            drawColouredRect(title.xMin(), title.yMin() - 1, title.xSize(), title.ySize() + 1, changeShade(windowProps.colour(), -0.2));
             super.renderElement(minecraft, mouseX, mouseY, partialTicks);
         }
     }
@@ -236,7 +228,7 @@ public class GuiPIIntroduction extends GuiElement<GuiPIIntroduction> {
         }
 
         private void addArrow(GuiElement target, String info) {
-            addArrow(target.xPos() + target.xSize() / 2, target.yPos() + target.ySize() / 2, info).setHighlight(target.getRect());
+            addArrow(target.xMin() + target.xSize() / 2, target.yMin() + target.ySize() / 2, info).setHighlight(target.getRect());
         }
 
         @Override
@@ -252,10 +244,10 @@ public class GuiPIIntroduction extends GuiElement<GuiPIIntroduction> {
                 list.setFullyExtended();
                 Rectangle r = (Rectangle)list.backButton.getRect().clone();
                 r.add(list.forwardButton.getRect());
-                addArrow(list.backButton.maxXPos(), list.backButton.yPos() + list.backButton.ySize() / 2, "pi.intro.arrow_info.back_forward.txt").setHighlight(r);
+                addArrow(list.backButton.maxXPos(), list.backButton.yMin() + list.backButton.ySize() / 2, "pi.intro.arrow_info.back_forward.txt").setHighlight(r);
                 addArrow(list.toggleView, "pi.intro.arrow_info.toggle_nav.txt");
-                addArrow(list.scrollElement.xPos() + list.scrollElement.xSize() / 2, screenHeight / 3, "pi.intro.arrow_info.button_list.txt").setHighlight(list.scrollElement.getRect());
-                addArrow(7, screenHeight / 2, "pi.intro.arrow_info.current_directory.txt").setHighlight(new Rectangle(0, list.scrollElement.yPos(), list.scrollElement.xPos(), list.scrollElement.ySize()));
+                addArrow(list.scrollElement.xMin() + list.scrollElement.xSize() / 2, screenHeight / 3, "pi.intro.arrow_info.button_list.txt").setHighlight(list.scrollElement.getRect());
+                addArrow(7, screenHeight / 2, "pi.intro.arrow_info.current_directory.txt").setHighlight(new Rectangle(0, list.scrollElement.yMin(), list.scrollElement.xMin(), list.scrollElement.ySize()));
                 addArrow(list.searchBox, "pi.intro.arrow_info.search_box.txt");
                 addArrow(list.searchSettings, "pi.intro.arrow_info.search_settings.txt");
             }
@@ -264,8 +256,8 @@ public class GuiPIIntroduction extends GuiElement<GuiPIIntroduction> {
                 addArrow(menu.settingsButton, "pi.intro.arrow_info.settings.txt");
                 addArrow(menu.minimizeButton, "pi.intro.arrow_info.minimize.txt");
             }
-            addArrow(content.xPos() + content.xSize() / 2, content.yPos() + 8, "pi.intro.arrow_info.content_tabs.txt").setHighlight(new Rectangle(content.xPos(), content.yPos(), content.xSize(), 12));
-            addArrow(content.xPos() + content.xSize() / 2, content.yPos() + content.ySize() / 4, "pi.intro.arrow_info.content_window.txt").setHighlight(new Rectangle(content.xPos(), content.yPos() + 12, content.xSize(), content.ySize() - 12));
+            addArrow(content.xMin() + content.xSize() / 2, content.yMin() + 8, "pi.intro.arrow_info.content_tabs.txt").setHighlight(new Rectangle(content.xMin(), content.yMin(), content.xSize(), 12));
+            addArrow(content.xMin() + content.xSize() / 2, content.yMin() + content.ySize() / 4, "pi.intro.arrow_info.content_window.txt").setHighlight(new Rectangle(content.xMin(), content.yMin() + 12, content.xSize(), content.ySize() - 12));
 
         }
 
@@ -378,7 +370,7 @@ public class GuiPIIntroduction extends GuiElement<GuiPIIntroduction> {
         @Override
         public void reloadElement() {
             super.reloadElement();
-            nextStyle.setPos(xPos() + xSize() / 2 - nextStyle.xSize() / 2, prevButton.yPos());
+            nextStyle.setPos(xPos() + xSize() / 2 - nextStyle.xSize() / 2, prevButton.yMin());
             nextButton.setDisabled(StyleHandler.getDefaultPresets().isEmpty());
         }
 

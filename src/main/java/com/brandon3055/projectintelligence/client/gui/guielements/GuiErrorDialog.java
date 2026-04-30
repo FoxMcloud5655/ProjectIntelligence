@@ -1,17 +1,10 @@
 package com.brandon3055.projectintelligence.client.gui.guielements;
 
-import com.brandon3055.brandonscore.client.gui.modulargui.GuiElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiButton;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiPopUpDialogBase;
-import com.brandon3055.brandonscore.client.gui.modulargui.baseelements.GuiScrollElement;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiBorderedRect;
-import com.brandon3055.brandonscore.client.gui.modulargui.guielements.GuiLabel;
 import com.brandon3055.projectintelligence.client.PIGuiHelper;
-import net.minecraft.client.resources.I18n;
 
-import java.io.IOException;
-
-import static com.brandon3055.brandonscore.client.gui.modulargui.lib.GuiAlign.LEFT;
+import codechicken.lib.gui.modular.elements.GuiButton;
+import codechicken.lib.gui.modular.elements.GuiElement;
+import net.minecraft.client.resources.language.I18n;
 
 /**
  * Created by brandon3055 on 12/08/2017.
